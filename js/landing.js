@@ -338,8 +338,8 @@ const FLEET_DATA = {
         brakePct: '100%',
         turnVal: 'Hyper-Agile (2.2)',
         turnPct: '100%',
-        ctaText: 'Unlock God Mode With Pro',
-        ctaHref: '#pricing',
+        ctaText: 'Try God Mode Free for 60 Seconds',
+        ctaHref: '/play?god_trial=1',
         isPro: true,
         svg: `<svg viewBox="0 0 86 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="fleet-svg-showcase" aria-hidden="true">
             <ellipse cx="43" cy="75" rx="36" ry="65" fill="#FF00E5" fill-opacity="0.12">
@@ -566,7 +566,7 @@ export function selectFleetVehicle(key) {
     const ctaBtn = document.getElementById('vehicle-cta-btn');
     if (ctaBtn) {
         ctaBtn.setAttribute('href', data.ctaHref);
-        ctaBtn.setAttribute('data-track', data.isPro ? 'pro_click' : 'play_click');
+        ctaBtn.setAttribute('data-track', data.isPro ? 'god_trial_click' : 'play_click');
         ctaBtn.className = data.isPro ? 'btn btn-pro-solid' : 'btn btn-primary';
     }
 

@@ -101,6 +101,7 @@ export const state = {
     loopStarted: false,
     lastSaveTime: 0,
     isPro: false,
+    godTrialActive: false, // True while the one-time 60s God Mode trial is running (never persisted)
     cameraMode: 'chase', // 'chase', 'hood', 'wide'
     driftScore: 0,
     currentDriftPoints: 0,

@@ -5,6 +5,18 @@ All notable changes to **GEO Ride** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.7] (2026-11-28)
+
+### Added
+
+- **60-Second Free God Mode Trial**: Every free player can now test-drive the 1,000+ km/h collision-free God Mode ghost vehicle for 60 seconds (once per device) directly from `Settings > Driving`, the Pro modal (`Try God Mode free for 60 seconds`), or the landing page fleet showcase (`/play?god_trial=1`).
+- **Live Trial Countdown HUD**: Added a floating countdown bar with remaining time, a warning pulse during the final 10 seconds, and a `KEEP IT` shortcut that opens the Pro pass modal. When the 60-second trial ends, the simulator returns to the road vehicle and opens the Ko-fi Pro pass prompt.
+- **Ko-fi Return Activation Prompt & Trial Analytics**: Automatically guides players back to the Pro email activation field when returning from Ko-fi checkout, and tracks `god_trial_start`, `god_trial_end`, `god_trial_cta_click`, `god_trial_unlock_click`, `god_trial_converted`, and `pro_checkout_return` in GA4.
+
+### Changed & Fixed
+
+- **Ko-fi Copy & Telemetry Consistency**: Synced dynamic annual pass labels (`for 1 Year`), updated donation telemetry provider to `kofi`, auto-dismissed the tutorial modal when launching via `/play?god_trial=1`, and updated `public/llms.txt` and `public/llms-full.txt` pricing metadata.
+
 ## [1.2.6] (2026-11-23)
 
 ### Added

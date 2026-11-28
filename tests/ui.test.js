@@ -217,6 +217,9 @@ test('initUI binds and executes interactive HUD controls and panels', async () =
             },
             appendChild() {},
             blur() {},
+            querySelectorAll() {
+                return [];
+            },
             click() {
                 if (this.onclick) this.onclick({ preventDefault() {}, stopPropagation() {}, target: el });
                 if (listeners['click']) listeners['click']({ preventDefault() {}, stopPropagation() {}, target: el });
@@ -265,6 +268,7 @@ test('initUI binds and executes interactive HUD controls and panels', async () =
             return createMockElement('el-' + Math.random(), {}, tagName);
         },
         getElementById(id) {
+            if (id === 'toast-container') return null;
             if (!mockElements.has(id)) createMockElement(id);
             return mockElements.get(id);
         },

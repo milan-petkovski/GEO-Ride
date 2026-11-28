@@ -42,6 +42,13 @@ import {
     resumeAudioFromPhoto
 } from './audio.js';
 import { showDiscoveryCinematic } from './discovery.js';
+import {
+    GOD_TRIAL_SECONDS,
+    isGodTrialAvailable,
+    isGodTrialActive,
+    startGodTrial,
+    initGodTrialTracking
+} from './god-trial.js';
 
 let activeMap = null;
 let isManualPresetMenuOpen = false;
@@ -500,8 +507,108 @@ function initHiddenUiEdgeTrigger() {
     } catch (_e) {}
 }
 
+const PENDING_CHECKOUT_KEY = 'geo_ride_pending_checkout';
+const PENDING_CHECKOUT_TTL_MS = 6 * 60 * 60 * 1000;
+
+function markPendingCheckout(plan) {
+    try {
+        localStorage.setItem(PENDING_CHECKOUT_KEY, JSON.stringify({ plan, at: Date.now() }));
+    } catch (_e) {}
+}
+
+function readPendingCheckout() {
+    try {
+        const raw = localStorage.getItem(PENDING_CHECKOUT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || Date.now() - Number(parsed.at) > PENDING_CHECKOUT_TTL_MS) {
+            localStorage.removeItem(PENDING_CHECKOUT_KEY);
+            return null;
+        }
+        return parsed;
+    } catch (_e) {
+        return null;
+    }
+}
+
+function clearPendingCheckout() {
+    try {
+        localStorage.removeItem(PENDING_CHECKOUT_KEY);
+    } catch (_e) {}
+}
+
+function applyGodMode() {
+    state.activeVehicle = 'god';
+    state.godMode = true;
+    state.collisionsEnabled = false;
+    state.is3D = false;
+    state.is3DBuildings = false;
+    setup3DVehicleLayer(activeMap);
+    setupVehicleMarker(activeMap);
+    updateToggleStates();
+    saveState();
+}
+
+function leaveGodMode() {
+    state.activeVehicle = 'car';
+    state.godMode = false;
+    state.is3D = state.userPrefs.is3D;
+    if (state.mapStyle === 'satellite-v9') {
+        state.collisionsEnabled = false;
+        state.is3DBuildings = false;
+    } else if (state.mapStyle === 'standard') {
+        state.collisionsEnabled = false;
+        state.is3DBuildings = true;
+    } else {
+        state.collisionsEnabled = state.userPrefs.collisionsEnabled;
+        state.is3DBuildings = state.userPrefs.is3DBuildings;
+    }
+    setup3DVehicleLayer(activeMap);
+    setupVehicleMarker(activeMap);
+    updateToggleStates();
+    saveState();
+}
+
+function handleGodTrialEnd(reason) {
+    if (reason === 'upgraded') return;
+    if (state.activeVehicle === 'god' && !state.isPro) leaveGodMode();
+    if (reason === 'expired') {
+        showToast('GOD MODE TRIAL OVER', 'That was 60 seconds of unlimited speed. Keep it with a Pro pass.', {
+            isPro: true
+        });
+        openProModal({ context: 'god_trial_end' });
+    } else {
+        showToast('GOD MODE TRIAL ENDED', 'Your free trial is used. Unlock Pro to fly again.', { isPro: true });
+    }
+}
+
+/**
+ * Starts the one-time free God Mode trial, closing the settings panel so the player can drive right away.
+ * @param {string} source - Where the trial was triggered from (analytics).
+ * @returns {boolean} True when the trial started.
+ */
+function tryStartGodTrial(source) {
+    if (!isGodTrialAvailable()) return false;
+    const started = startGodTrial({ source, onEnd: handleGodTrialEnd });
+    if (!started) return false;
+    if (typeof document !== 'undefined') {
+        document.getElementById('settings-panel')?.classList.remove('active');
+        closeProModal();
+        closeTutorialModal();
+    }
+    state.isSettingsOpen = false;
+    applyGodMode();
+    syncMapInteractions(activeMap);
+    showToast('GOD MODE TRIAL', `${GOD_TRIAL_SECONDS} seconds of unlimited speed and zero collisions. Go!`, {
+        isPro: true
+    });
+    if (haptics) haptics.success();
+    return true;
+}
+
 export function initUI(map) {
     activeMap = map;
+    initGodTrialTracking();
     isManualPresetMenuOpen = state.lightPreset !== 'realtime';
     applyHudVisibility();
     if (map) applyMapLabels(map);
@@ -908,6 +1015,8 @@ export function initUI(map) {
         btn.onclick = () => {
             const requestedVehicle = btn.dataset.vehicle;
             if (requestedVehicle === 'god' && !state.isPro) {
+                if (isGodTrialActive()) return;
+                if (tryStartGodTrial('settings_vehicle')) return;
                 lastSettingsTab = document.querySelector('#settings-panel .sx-tab.active')?.dataset.sxTab || 'driving';
                 const panel = document.getElementById('settings-panel');
                 if (panel) panel.classList.remove('active');
@@ -994,6 +1103,8 @@ export function initUI(map) {
         btn.onclick = () => {
             const requestedGod = btn.dataset.god === 'on';
             if (requestedGod && !state.isPro) {
+                if (isGodTrialActive()) return;
+                if (tryStartGodTrial('settings_toggle')) return;
                 openProModal();
                 if (haptics) haptics.tap();
                 return;
@@ -1601,7 +1712,7 @@ export function initUI(map) {
         donatePaypalBtn.addEventListener('click', () => {
             donationPopup?.classList?.remove('show');
             localStorage.setItem('geo-ride-donation-dismissed', 'true');
-            trackEvent('donation_click', { provider: 'paypal' });
+            trackEvent('donation_click', { provider: 'kofi' });
             if (haptics) haptics.success();
         });
     }
@@ -1649,18 +1760,49 @@ export function initUI(map) {
 
     document.getElementById('pro-modal-monthly-btn')?.addEventListener('click', () => {
         trackEvent('pro_checkout_click', { plan: 'monthly', price: 2.99 });
+        markPendingCheckout('monthly');
         if (haptics) haptics.success();
     });
 
     document.getElementById('pro-modal-yearly-btn')?.addEventListener('click', () => {
         trackEvent('pro_checkout_click', { plan: 'yearly', price: 1.24 });
+        markPendingCheckout('yearly');
         if (haptics) haptics.success();
     });
 
     document.getElementById('pro-modal-lifetime-btn')?.addEventListener('click', () => {
         trackEvent('pro_checkout_click', { plan: 'lifetime', price: 29.99 });
+        markPendingCheckout('lifetime');
         if (haptics) haptics.success();
     });
+
+    document.getElementById('pro-modal-trial-btn')?.addEventListener('click', () => {
+        trackEvent('god_trial_cta_click', { source: 'pro_modal' });
+        tryStartGodTrial('pro_modal');
+    });
+
+    document.getElementById('god-trial-unlock-btn')?.addEventListener('click', () => {
+        trackEvent('god_trial_unlock_click', { source: 'trial_hud' });
+        lastSettingsTab = null;
+        openProModal({ context: 'god_trial_hud' });
+        if (haptics) haptics.tap();
+    });
+
+    // Landing page "Try God Mode free" deep link (/play?god_trial=1)
+    if (typeof window !== 'undefined' && typeof URLSearchParams !== 'undefined' && window.location) {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('god_trial') === '1') {
+                params.delete('god_trial');
+                const nextQuery = params.toString();
+                const cleanUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash || ''}`;
+                window.history?.replaceState?.(null, '', cleanUrl);
+                setTimeout(() => {
+                    tryStartGodTrial('landing_cta');
+                }, 1500);
+            }
+        } catch (_e) {}
+    }
 
     // Famous Spots Modal Listeners
     const spotsBtn = document.getElementById('settings-spots-btn');
@@ -1845,6 +1987,20 @@ export function initUI(map) {
     };
 
     if (proActivateBtn && proKeyInput) {
+        // Back from Ko-fi after paying: guide the player straight to email activation.
+        if (typeof document.addEventListener === 'function') {
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState !== 'visible' || state.isPro) return;
+                const pending = readPendingCheckout();
+                if (!pending) return;
+                const modalOpen = document.getElementById('pro-modal-backdrop')?.classList.contains('active');
+                if (!modalOpen) openProModal({ context: 'checkout_return' });
+                showActivationStatus('Paid on Ko-fi? Enter the checkout email below and press Activate.', 'info');
+                proKeyInput.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+                proKeyInput.focus?.({ preventScroll: true });
+                trackEvent('pro_checkout_return', { plan: pending.plan || '' });
+            });
+        }
         const handleActivation = async () => {
             const val = proKeyInput.value.trim().toLowerCase();
             trackEvent('pro_activation_attempt', { email_domain: val.split('@')[1] || '' });
@@ -1878,6 +2034,7 @@ export function initUI(map) {
                     showActivationStatus(`Active Plan Found: ${planTitle}! Activated.`, 'success');
                     showToast('PRO VERIFIED!', `Active plan: ${planTitle}. God Mode unlocked!`, { isPro: true });
                     trackEvent('pro_activated_manually', { method: 'supabase', plan: res.plan_id });
+                    clearPendingCheckout();
                     if (haptics) haptics.success();
                     setTimeout(() => closeProModal(), 1400);
                 } else {
@@ -2003,6 +2160,7 @@ export function updateToggleStates() {
             typeof vehicleGodBtn.querySelector === 'function' ? vehicleGodBtn.querySelector('.pro-badge-pill') : null;
         if (badge && badge.style) {
             badge.style.display = state.isPro ? 'none' : 'inline-flex';
+            if (!state.isPro) badge.textContent = isGodTrialAvailable() ? 'FREE 60s' : 'PRO';
         }
     }
 
@@ -2064,6 +2222,7 @@ export function updateToggleStates() {
         const badge = typeof godOnBtn.querySelector === 'function' ? godOnBtn.querySelector('.pro-badge-pill') : null;
         if (badge && badge.style) {
             badge.style.display = state.isPro ? 'none' : 'inline-flex';
+            if (!state.isPro) badge.textContent = isGodTrialAvailable() ? 'FREE 60s' : 'PRO';
         }
     }
 
@@ -2740,11 +2899,14 @@ export function logoutPro() {
     showToast('LOGGED OUT', 'Pro subscription signed out on this device.');
 }
 
-export function openProModal() {
+export function openProModal(options = {}) {
     if (typeof document === 'undefined') return;
+    const context = options && typeof options.context === 'string' ? options.context : '';
     const backdrop = document.getElementById('pro-modal-backdrop');
     if (backdrop) {
         backdrop.classList.add('active');
+        const trialBtn = document.getElementById('pro-modal-trial-btn');
+        if (trialBtn) trialBtn.hidden = !isGodTrialAvailable();
         const modalEl = typeof backdrop.querySelector === 'function' ? backdrop.querySelector('.pro-modal') : null;
         if (modalEl) modalEl.scrollTop = 0;
         const modalBodyEl =
@@ -2764,13 +2926,21 @@ export function openProModal() {
         if (proModalTitle) {
             proModalTitle.innerHTML = state.isPro
                 ? 'GEO Ride <span>Pro Active</span>'
-                : 'Unlock <span>God Mode</span> &amp; Full Pro Pass';
+                : context === 'god_trial_end'
+                  ? 'Keep <span>God Mode</span> Forever'
+                  : context === 'checkout_return'
+                    ? 'Payment <span>Done?</span>'
+                    : 'Unlock <span>God Mode</span> &amp; Full Pro Pass';
         }
         if (proModalDesc) {
             const savedEmail = localStorage.getItem('geo_ride_pro_email');
             proModalDesc.textContent = state.isPro
                 ? `All Pro perks below are unlocked on your account${savedEmail ? ` (${savedEmail})` : ''}.`
-                : 'Everything included in GEO Ride Pro. Every perk below is active in the simulator today with instant unlock across all your devices.';
+                : context === 'god_trial_end'
+                  ? 'Your 60 second free trial is over. Pick a pass and unlimited speed is back instantly.'
+                  : context === 'checkout_return'
+                    ? 'Enter the email you used at Ko-fi checkout and press Activate. It only takes a few seconds.'
+                    : 'Everything included in GEO Ride Pro. Every perk below is active in the simulator today with instant unlock across all your devices.';
         }
         if (proStatusEl) {
             if (state.isPro) {
@@ -2844,7 +3014,7 @@ export function openProModal() {
                     if (priceEl && Number.isFinite(yearlyPrice) && yearlyPrice > 0) {
                         priceEl.innerHTML = `$${yearlyPrice.toFixed(2)} <span class="pro-plan-period">/ mo</span>`;
                         if (noteEl) {
-                            noteEl.textContent = `$${(yearlyPrice * 12).toFixed(2)} billed yearly ($${yearlyPrice.toFixed(2)}/mo)`;
+                            noteEl.textContent = `$${(yearlyPrice * 12).toFixed(2)} for 1 Year ($${yearlyPrice.toFixed(2)}/mo)`;
                         }
                     }
                     if (strikeEl && Number.isFinite(monthlyPrice) && monthlyPrice > 0) {
@@ -2864,7 +3034,7 @@ export function openProModal() {
             })
             .catch(() => {});
 
-        trackEvent('pro_modal_open', { source: 'game_hud' });
+        trackEvent('pro_modal_open', { source: context || 'game_hud' });
     }
 }
 
