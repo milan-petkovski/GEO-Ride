@@ -17,6 +17,12 @@
     <a href="https://playgeoride.com">
       <img src="https://img.shields.io/badge/Website-playgeoride.com-00f2ff?style=flat-square" alt="Website" />
     </a>
+    <a href="https://github.com/milan-petkovski/GEO-Ride/blob/main/CHANGELOG.md">
+      <img src="https://img.shields.io/badge/Version-v1.2.8-00f2ff?style=flat-square" alt="Version" />
+    </a>
+    <a href="#local-development-setup">
+      <img src="https://img.shields.io/badge/Tests-129%2F129%20Passing-brightgreen?style=flat-square" alt="Tests" />
+    </a>
     <a href="https://github.com/milan-petkovski/GEO-Ride/blob/main/LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" />
     </a>
@@ -84,7 +90,7 @@
 | **Sports Car**       |  Fast & Agile  | High acceleration, tight turning radius, responsive drifting | City street carving and drifting   |
 | **Heavy Duty Truck** |    Momentum    | Heavier chassis, slower acceleration, authentic mass physics | Long-distance scenic road cruising |
 | **Transit Bus**      | Long Wheelbase | Extended body requiring wide cornering arcs and precision    | Technical navigation challenges    |
-| **God Mode**         |   Pro Ghost    | Zero collision detection, supersonic speed, map flight       | Rapid global exploration           |
+| **God Mode**         |   Pro Ghost    | Zero collision detection, 1,000+ km/h speed, 60s free trial  | Rapid global exploration           |
 
 ---
 
