@@ -9,14 +9,18 @@ import { trackEvent } from './analytics.js';
 
 export const GOD_TRIAL_SECONDS = 60;
 export const GOD_TRIAL_WARN_SECONDS = 10;
+export const GOD_TRIAL_NUDGE_MS = 16000;
 export const GOD_TRIAL_USED_KEY = 'geo_ride_god_trial_used';
 export const GOD_TRIAL_CONVERTED_KEY = 'geo_ride_god_trial_converted';
+export const GOD_TRIAL_NUDGE_KEY = 'geo_ride_god_trial_nudge_seen';
 
 let timerId = null;
 let startedAt = 0;
 let endsAt = 0;
 let onEndHook = null;
 let trackingReady = false;
+let nudgeTimerId = null;
+let activeNudgeTrigger = '';
 
 function readKey(key) {
     try {
@@ -53,6 +57,80 @@ export function isGodTrialActive() {
  */
 export function isGodTrialAvailable() {
     return !state.isPro && !state.godTrialActive && !hasUsedGodTrial();
+}
+
+/**
+ * @returns {boolean} True when this device already saw the in-game trial nudge.
+ */
+export function hasSeenGodTrialNudge() {
+    return Boolean(readKey(GOD_TRIAL_NUDGE_KEY));
+}
+
+/**
+ * @returns {boolean} True when an eligible free player can be shown the one-time in-game trial nudge.
+ */
+export function canShowGodTrialNudge() {
+    return isGodTrialAvailable() && !hasSeenGodTrialNudge();
+}
+
+const BLOCKING_IDS = [
+    'settings-panel',
+    'pro-modal-backdrop',
+    'profile-modal-backdrop',
+    'tutorial-modal-backdrop',
+    'changelog-modal-backdrop',
+    'spots-modal-backdrop'
+];
+
+function isBlockingOverlayOpen() {
+    if (typeof document === 'undefined') return false;
+    if (state.isSettingsOpen || state.isProfileOpen || state.isPhotoMode || state.isInputFocused) return true;
+    if (document.body?.classList?.contains('hidden-ui')) return true;
+    if (BLOCKING_IDS.some((id) => document.getElementById(id)?.classList?.contains('active'))) return true;
+    if (document.getElementById('donation-popup')?.classList?.contains('show')) return true;
+    const ld = document.getElementById('loading-overlay')?.classList;
+    return Boolean(ld && !ld.contains('hidden') && !ld.contains('fade-out'));
+}
+
+export function hideGodTrialNudge(method = 'system') {
+    clearTimeout(nudgeTimerId);
+    nudgeTimerId = null;
+    const trigger = activeNudgeTrigger;
+    activeNudgeTrigger = '';
+    const el = typeof document !== 'undefined' ? document.getElementById('god-trial-nudge') : null;
+    const shown = Boolean(el && !el.hidden);
+    if (el) el.hidden = true;
+    if (shown && (method === 'close' || method === 'timeout')) {
+        trackEvent('god_trial_nudge_dismiss', { trigger, method });
+    }
+}
+
+function scheduleNudgeAutoHide(el) {
+    clearTimeout(nudgeTimerId);
+    nudgeTimerId = setTimeout(() => {
+        if (typeof document !== 'undefined' && el?.contains?.(document.activeElement)) {
+            scheduleNudgeAutoHide(el);
+        } else {
+            hideGodTrialNudge('timeout');
+        }
+    }, GOD_TRIAL_NUDGE_MS);
+    nudgeTimerId?.unref?.();
+}
+
+export function showGodTrialNudge(trigger = 'milestone') {
+    if (!canShowGodTrialNudge() || isBlockingOverlayOpen() || typeof document === 'undefined') return false;
+    const el = document.getElementById('god-trial-nudge');
+    if (!el) return false;
+    writeKey(GOD_TRIAL_NUDGE_KEY, String(Date.now()));
+    activeNudgeTrigger = trigger;
+    el.hidden = false;
+    scheduleNudgeAutoHide(el);
+    trackEvent('god_trial_nudge_shown', { trigger });
+    return true;
+}
+
+export function getActiveNudgeTrigger() {
+    return activeNudgeTrigger;
 }
 
 /**
@@ -94,6 +172,7 @@ function renderTrialHud(now = Date.now()) {
  */
 export function startGodTrial({ onEnd, source = 'unknown' } = {}) {
     if (!isGodTrialAvailable()) return false;
+    hideGodTrialNudge('started');
     const now = Date.now();
     writeKey(GOD_TRIAL_USED_KEY, String(now));
     startedAt = now;
@@ -163,6 +242,7 @@ export function initGodTrialTracking() {
     trackingReady = true;
     subscribeState('isPro', (active) => {
         if (!active) return;
+        hideGodTrialNudge('system');
         if (state.godTrialActive) endGodTrial('upgraded');
         if (hasUsedGodTrial() && !readKey(GOD_TRIAL_CONVERTED_KEY)) {
             writeKey(GOD_TRIAL_CONVERTED_KEY, '1');

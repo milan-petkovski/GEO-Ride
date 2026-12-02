@@ -152,7 +152,7 @@
                         "mainEntityOfPage": "https://playgeoride.com/play",
                         "datePublished": "2026-05-08",
                         "dateModified": "2026-11-02",
-                        "softwareVersion": "1.2.7",
+                        "softwareVersion": "1.2.8",
                         "image": [
                             "https://playgeoride.com/images/og.jpg",
                             "https://playgeoride.com/images/wow.jpg",
@@ -1371,7 +1371,7 @@
                                 type="button"
                                 title="View Changelog"
                             >
-                                v1.2.7 &bull; CHANGELOG
+                                v1.2.8 &bull; CHANGELOG
                             </button>
                         </div>
                     </div>
@@ -3319,6 +3319,13 @@
                             <span class="sx-label">RELEASE CHANGELOG &amp; VERSION HISTORY</span>
                             <div class="sx-about-changelog">
                                 <div class="sx-about-cl-row">
+                                    <span class="sx-about-cl-ver">v1.2.8 (December 2026)</span>
+                                    <span class="sx-about-cl-txt"
+                                        >One-Time In-Game God Mode Trial Nudge on Driving Milestones, One-Shot Ko-fi
+                                        Checkout Return Fix, Pro Email Activation Polish, and Instant Trial Exit.</span
+                                    >
+                                </div>
+                                <div class="sx-about-cl-row">
                                     <span class="sx-about-cl-ver">v1.2.7 (November 2026)</span>
                                     <span class="sx-about-cl-txt"
                                         >60-Second Free God Mode Trial with Live Countdown HUD, Landing Page Deep-Link
@@ -3403,10 +3410,41 @@
                                 <article class="changelog-entry">
                                     <div class="changelog-entry-head">
                                         <div class="changelog-tags">
-                                            <span class="changelog-version">v1.2.7</span>
+                                            <span class="changelog-version">v1.2.8</span>
                                             <span class="changelog-tag-latest">LATEST</span>
                                         </div>
                                         <time class="changelog-date">Current Release</time>
+                                    </div>
+                                    <h3 class="changelog-heading">
+                                        In-Game God Mode Trial Offer &amp; Ko-fi Checkout UX Fixes
+                                    </h3>
+                                    <ul class="changelog-items">
+                                        <li>
+                                            <strong>One-Time In-Game Trial Nudge:</strong> Free players who reach 1
+                                            minute of driving or set a new speed record now see a sleek, non-blocking
+                                            <code>TRY 60s FREE</code> God Mode prompt once per device, without
+                                            interrupting controls or overlapping modals.
+                                        </li>
+                                        <li>
+                                            <strong>One-Shot Ko-fi Return Prompt:</strong> Fixed a bug where returning
+                                            from Ko-fi without purchasing could reopen the Pro modal on later tab
+                                            switches. Checkout return detection now triggers once with a 45-minute
+                                            window.
+                                        </li>
+                                        <li>
+                                            <strong>Activation &amp; Trial Exit Polish:</strong> Prevented duplicate
+                                            email activation submissions, refined Ko-fi verification messages, and made
+                                            toggling God Mode off immediately end an active trial.
+                                        </li>
+                                    </ul>
+                                </article>
+
+                                <article class="changelog-entry">
+                                    <div class="changelog-entry-head">
+                                        <div class="changelog-tags">
+                                            <span class="changelog-version">v1.2.7</span>
+                                        </div>
+                                        <time class="changelog-date">November 2026</time>
                                     </div>
                                     <h3 class="changelog-heading">
                                         60-Second Free God Mode Trial &amp; Guided Ko-fi Activation
@@ -4620,6 +4658,53 @@
                 <button id="god-trial-unlock-btn" class="god-trial-unlock" type="button">KEEP IT</button>
             </div>
             <div class="god-trial-bar" aria-hidden="true"><span id="god-trial-bar-fill"></span></div>
+        </div>
+
+        <!-- One-time non-blocking in-game God Mode trial nudge -->
+        <div
+            id="god-trial-nudge"
+            class="god-trial-hud god-trial-nudge"
+            role="region"
+            aria-label="Free God Mode trial offer"
+            hidden
+        >
+            <div class="god-trial-row">
+                <svg
+                    class="god-trial-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M2 20h20M5 20L3 8l5 4 4-7 4 7 5-4-2 12z"></path>
+                </svg>
+                <span class="god-trial-nudge-copy">
+                    <span class="god-trial-label">1,000+ KM/H GOD MODE</span>
+                    <span class="god-trial-nudge-sub">Zero collisions, free for 60s</span>
+                </span>
+                <button id="god-trial-nudge-btn" class="god-trial-unlock" type="button">TRY 60s FREE</button>
+                <button
+                    id="god-trial-nudge-close"
+                    class="god-trial-nudge-close"
+                    type="button"
+                    aria-label="Dismiss trial offer"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
 
         <noscript>

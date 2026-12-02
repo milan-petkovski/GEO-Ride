@@ -22,6 +22,7 @@ import {
     add3DBuildings,
     applyLightPreset,
     triggerDonationPopup,
+    triggerGodTrialNudge,
     showToast,
     updateDriftHUD,
     checkSpeedTrap,
@@ -91,7 +92,7 @@ if (paramVehicle && ['car', 'truck', 'bus', 'god'].includes(paramVehicle)) {
     state.activeVehicle = paramVehicle;
 }
 
-// Automatic Pro activation from Fungies redirect / URL parameters
+// Automatic Pro activation from checkout redirect / URL parameters
 // Strictly verified against Supabase before granting Pro privileges
 try {
     const proParam = urlParams.get('pro');
@@ -283,7 +284,7 @@ function finishLoading() {
         // Initial load location discovery banner (runs for both free and pro players)
         checkDiscovery(state.lng, state.lat, true);
 
-        // Show PayPal donation popup at specific milestones (2m, 10m, 30m, 1h)
+        // Show Ko-fi support popup at specific milestones (2m, 10m, 30m, 1h)
         const donationMilestones = [120000, 600000, 1800000, 3600000];
         donationMilestones.forEach((delay) => {
             setTimeout(triggerDonationPopup, delay);
@@ -308,6 +309,9 @@ function finishLoading() {
                         vehicle: state.activeVehicle,
                         map_style: state.mapStyle
                     });
+                    if (min === 1) {
+                        triggerGodTrialNudge('playtime_1m');
+                    }
                 }
             }, delay);
         });

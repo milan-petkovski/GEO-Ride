@@ -74,3 +74,71 @@ test('trial ends as left when the player switches vehicle and as upgraded when P
     assert.deepEqual(reasons, ['left', 'upgraded']);
     reset();
 });
+
+test('in-game trial nudge shows once for free players, skips blocking overlays, and hides on close or start', () => {
+    reset();
+    const origDoc = globalThis.document;
+    const nudgeEl = { hidden: true, contains: () => false };
+    const tutorialEl = { classList: { contains: (c) => c === 'active' } };
+    let tutorialOpen = true;
+    globalThis.document = {
+        activeElement: null,
+        body: { classList: { contains: () => false } },
+        getElementById: (id) => {
+            if (id === 'god-trial-nudge') return nudgeEl;
+            if (id === 'tutorial-modal-backdrop') return tutorialOpen ? tutorialEl : null;
+            return null;
+        }
+    };
+
+    try {
+        // Blocked while tutorial is active, does NOT consume the one-time nudge
+        assert.equal(trial.showGodTrialNudge('playtime_1m'), false);
+        assert.equal(nudgeEl.hidden, true);
+        assert.equal(trial.hasSeenGodTrialNudge(), false);
+
+        // Once tutorial closes, nudge displays once
+        tutorialOpen = false;
+        assert.equal(trial.showGodTrialNudge('speed_record'), true);
+        assert.equal(nudgeEl.hidden, false);
+        assert.equal(trial.hasSeenGodTrialNudge(), true);
+        assert.equal(trial.getActiveNudgeTrigger(), 'speed_record');
+
+        // Second call does not re-show
+        assert.equal(trial.showGodTrialNudge('playtime_1m'), false);
+
+        // Starting the trial hides the nudge cleanly
+        assert.equal(trial.startGodTrial({ source: 'in_game_nudge' }), true);
+        assert.equal(nudgeEl.hidden, true);
+        trial.endGodTrial('left');
+    } finally {
+        trial.hideGodTrialNudge('system');
+        globalThis.document = origDoc;
+        reset();
+    }
+});
+
+test('in-game trial nudge never shows for Pro players or after trial was already used', () => {
+    reset();
+    const origDoc = globalThis.document;
+    const nudgeEl = { hidden: true, contains: () => false };
+    globalThis.document = {
+        activeElement: null,
+        body: { classList: { contains: () => false } },
+        getElementById: (id) => (id === 'god-trial-nudge' ? nudgeEl : null)
+    };
+
+    try {
+        state.isPro = true;
+        assert.equal(trial.showGodTrialNudge('playtime_1m'), false);
+        assert.equal(nudgeEl.hidden, true);
+
+        state.isPro = false;
+        store.set(trial.GOD_TRIAL_USED_KEY, '1');
+        assert.equal(trial.showGodTrialNudge('playtime_1m'), false);
+        assert.equal(nudgeEl.hidden, true);
+    } finally {
+        globalThis.document = origDoc;
+        reset();
+    }
+});

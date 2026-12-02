@@ -10627,6 +10627,58 @@ body.photo-mode-active #fps-counter {
     display: none;
 }
 
+.god-trial-nudge {
+    width: min(94vw, 410px);
+    padding: 9px 10px 9px 12px;
+}
+
+.god-trial-nudge-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-right: auto;
+    line-height: 1.15;
+}
+
+.god-trial-nudge-sub {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.god-trial-nudge-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.72);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.god-trial-nudge-close svg {
+    width: 14px;
+    height: 14px;
+}
+
+.god-trial-nudge-close:hover,
+.god-trial-nudge-close:focus-visible {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+body:has(#settings-panel.active) .god-trial-nudge,
+body:has(#pro-modal-backdrop.active) .god-trial-nudge,
+body:has(#profile-modal-backdrop.active) .god-trial-nudge,
+body:has(#tutorial-modal-backdrop.active) .god-trial-nudge,
+body.hidden-ui .god-trial-nudge {
+    display: none;
+}
+
 .god-trial-row {
     display: flex;
     align-items: center;

@@ -664,3 +664,57 @@ test('demoteProToFree automatically reverts Pro to Free without crashing or inte
     assert.strictEqual(localStorage.getItem('geo_ride_pro_active'), null);
     assert.strictEqual(localStorage.getItem('geo_ride_pro_session_token'), null);
 });
+
+test('consumePendingCheckout returns checkout once and prevents repeated return popups', async () => {
+    const { markPendingCheckout, consumePendingCheckout } = await import('../js/ui.js');
+    localStorage.removeItem('geo_ride_pending_checkout');
+
+    markPendingCheckout('monthly');
+    const first = consumePendingCheckout();
+    assert.ok(first && first.plan === 'monthly');
+
+    const second = consumePendingCheckout();
+    assert.strictEqual(second, null);
+});
+
+test('triggerDonationPopup does not overlap with active God Mode trial or visible trial nudge', () => {
+    let popupVisible = false;
+    const popupEl = {
+        classList: {
+            add(c) {
+                if (c === 'show') popupVisible = true;
+            },
+            remove(c) {
+                if (c === 'show') popupVisible = false;
+            }
+        }
+    };
+    const nudgeEl = { hidden: false };
+    const origDoc = globalThis.document;
+    globalThis.document = {
+        getElementById(id) {
+            if (id === 'donation-popup') return popupEl;
+            if (id === 'god-trial-nudge') return nudgeEl;
+            return null;
+        }
+    };
+    localStorage.removeItem('geo-ride-donation-dismissed');
+
+    try {
+        state.godTrialActive = true;
+        triggerDonationPopup();
+        assert.strictEqual(popupVisible, false);
+
+        state.godTrialActive = false;
+        nudgeEl.hidden = false;
+        triggerDonationPopup();
+        assert.strictEqual(popupVisible, false);
+
+        nudgeEl.hidden = true;
+        triggerDonationPopup();
+        assert.strictEqual(popupVisible, true);
+    } finally {
+        state.godTrialActive = false;
+        globalThis.document = origDoc;
+    }
+});

@@ -46,13 +46,19 @@ import {
     GOD_TRIAL_SECONDS,
     isGodTrialAvailable,
     isGodTrialActive,
+    canShowGodTrialNudge,
+    showGodTrialNudge,
+    hideGodTrialNudge,
+    getActiveNudgeTrigger,
     startGodTrial,
+    endGodTrial,
     initGodTrialTracking
 } from './god-trial.js';
 
 let activeMap = null;
 let isManualPresetMenuOpen = false;
 let lastSettingsTab = null;
+let uiInitAt = 0;
 
 export const FAMOUS_SPOTS = [
     {
@@ -328,6 +334,10 @@ function announceSpeedRecord(peakKmh, previousKmh) {
     showToast('SPEED RECORD', `${conv(peakKmh)} ${unit}${gain}`, { duration: 3500 });
     trackEvent('speed_record', { speed_kmh: peakKmh, previous_kmh: previousKmh, vehicle: state.activeVehicle });
     if (haptics) haptics.impact('medium');
+    if (canShowGodTrialNudge() && Date.now() - uiInitAt >= 20000) {
+        const t = setTimeout(() => showGodTrialNudge('speed_record'), 2800);
+        if (t && typeof t === 'object' && typeof t.unref === 'function') t.unref();
+    }
 }
 
 function judgeSpeedRun(now) {
@@ -508,9 +518,9 @@ function initHiddenUiEdgeTrigger() {
 }
 
 const PENDING_CHECKOUT_KEY = 'geo_ride_pending_checkout';
-const PENDING_CHECKOUT_TTL_MS = 6 * 60 * 60 * 1000;
+const PENDING_CHECKOUT_TTL_MS = 45 * 60 * 1000;
 
-function markPendingCheckout(plan) {
+export function markPendingCheckout(plan) {
     try {
         localStorage.setItem(PENDING_CHECKOUT_KEY, JSON.stringify({ plan, at: Date.now() }));
     } catch (_e) {}
@@ -536,6 +546,14 @@ function clearPendingCheckout() {
         localStorage.removeItem(PENDING_CHECKOUT_KEY);
     } catch (_e) {}
 }
+
+export function consumePendingCheckout() {
+    const p = readPendingCheckout();
+    if (p) clearPendingCheckout();
+    return p;
+}
+
+export const triggerGodTrialNudge = (trigger = 'playtime_1m') => showGodTrialNudge(trigger);
 
 function applyGodMode() {
     state.activeVehicle = 'god';
@@ -608,6 +626,7 @@ function tryStartGodTrial(source) {
 
 export function initUI(map) {
     activeMap = map;
+    uiInitAt = Date.now();
     initGodTrialTracking();
     isManualPresetMenuOpen = state.lightPreset !== 'realtime';
     applyHudVisibility();
@@ -1110,32 +1129,12 @@ export function initUI(map) {
                 return;
             }
 
-            state.godMode = requestedGod;
-            if (state.godMode) {
-                state.activeVehicle = 'god';
-                state.collisionsEnabled = false;
-                state.is3D = false;
-                state.is3DBuildings = false;
+            if (requestedGod) {
+                applyGodMode();
             } else {
-                state.activeVehicle = 'car';
-                if (state.mapStyle === 'satellite-v9') {
-                    state.collisionsEnabled = false;
-                    state.is3D = true;
-                    state.is3DBuildings = false;
-                } else if (state.mapStyle === 'standard') {
-                    state.collisionsEnabled = false;
-                    state.is3D = true;
-                    state.is3DBuildings = true;
-                } else {
-                    state.collisionsEnabled = true;
-                    state.is3D = true;
-                    state.is3DBuildings = true;
-                }
+                if (state.godTrialActive) endGodTrial('left');
+                leaveGodMode();
             }
-            setup3DVehicleLayer(map);
-            setupVehicleMarker(map);
-            updateToggleStates();
-            saveState();
             haptics.select();
             trackEvent('toggle_god_mode', { enabled: state.godMode });
         };
@@ -1788,6 +1787,17 @@ export function initUI(map) {
         if (haptics) haptics.tap();
     });
 
+    document.getElementById('god-trial-nudge-btn')?.addEventListener('click', () => {
+        const trigger = getActiveNudgeTrigger() || 'milestone';
+        trackEvent('god_trial_nudge_click', { trigger });
+        tryStartGodTrial('in_game_nudge');
+    });
+
+    document.getElementById('god-trial-nudge-close')?.addEventListener('click', () => {
+        hideGodTrialNudge('close');
+        if (haptics) haptics.tap();
+    });
+
     // Landing page "Try God Mode free" deep link (/play?god_trial=1)
     if (typeof window !== 'undefined' && typeof URLSearchParams !== 'undefined' && window.location) {
         try {
@@ -1987,11 +1997,11 @@ export function initUI(map) {
     };
 
     if (proActivateBtn && proKeyInput) {
-        // Back from Ko-fi after paying: guide the player straight to email activation.
+        // Back from Ko-fi after clicking checkout: guide the player once, never loop on later tab switches.
         if (typeof document.addEventListener === 'function') {
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState !== 'visible' || state.isPro) return;
-                const pending = readPendingCheckout();
+                const pending = consumePendingCheckout();
                 if (!pending) return;
                 const modalOpen = document.getElementById('pro-modal-backdrop')?.classList.contains('active');
                 if (!modalOpen) openProModal({ context: 'checkout_return' });
@@ -2002,14 +2012,15 @@ export function initUI(map) {
             });
         }
         const handleActivation = async () => {
+            if (proActivateBtn.disabled) return;
             const val = proKeyInput.value.trim().toLowerCase();
-            trackEvent('pro_activation_attempt', { email_domain: val.split('@')[1] || '' });
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!val || !emailRegex.test(val)) {
                 showActivationStatus('Please enter a valid order email address.', 'error');
                 showToast('EMAIL REQUIRED', 'Please enter the email address used during purchase.');
                 return;
             }
+            trackEvent('pro_activation_attempt', { email_domain: val.split('@')[1] || '' });
 
             // Supabase verification via Milan Web Portal
             proActivateBtn.disabled = true;
@@ -2038,10 +2049,13 @@ export function initUI(map) {
                     if (haptics) haptics.success();
                     setTimeout(() => closeProModal(), 1400);
                 } else {
-                    showActivationStatus('No active Pro plan found for this email address.', 'error');
+                    showActivationStatus(
+                        'No active Pro plan found. Just paid on Ko-fi? Wait 10s and retry, or pick a plan below.',
+                        'error'
+                    );
                     showToast(
                         'NO ACTIVE PLAN',
-                        'No active subscription found for this email. Check your receipt or choose a plan below.'
+                        'No active plan found for this email. Check your Ko-fi receipt or pick a plan below.'
                     );
                 }
             } catch (err) {
@@ -2055,8 +2069,8 @@ export function initUI(map) {
         };
 
         proActivateBtn.addEventListener('click', handleActivation);
-        proKeyInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') handleActivation();
+        proKeyInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.repeat) handleActivation();
         });
     }
 
@@ -2070,6 +2084,7 @@ export function initUI(map) {
 
 export function openSettings(tabName = null) {
     if (typeof document === 'undefined') return;
+    hideGodTrialNudge('system');
     const settingsPanel = document.getElementById('settings-panel');
     if (!settingsPanel) return;
     state.isSettingsOpen = true;
@@ -2688,6 +2703,9 @@ export function applyLightPreset(map) {
 
 export function triggerDonationPopup() {
     if (typeof document === 'undefined') return;
+    if (state.godTrialActive) return;
+    const nudgeEl = document.getElementById('god-trial-nudge');
+    if (nudgeEl && !nudgeEl.hidden) return;
     const isDismissed =
         typeof localStorage !== 'undefined' ? localStorage.getItem('geo-ride-donation-dismissed') : null;
     if (isDismissed === 'true') return;
@@ -2901,6 +2919,7 @@ export function logoutPro() {
 
 export function openProModal(options = {}) {
     if (typeof document === 'undefined') return;
+    hideGodTrialNudge('system');
     const context = options && typeof options.context === 'string' ? options.context : '';
     const backdrop = document.getElementById('pro-modal-backdrop');
     if (backdrop) {

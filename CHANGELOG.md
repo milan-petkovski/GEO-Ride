@@ -5,6 +5,17 @@ All notable changes to **GEO Ride** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.8] (2026-12-02)
+
+### Added
+
+- **One-Time In-Game God Mode Trial Nudge**: Warmed-up free players who have not used their 60-second God Mode trial now receive a single, non-blocking floating `TRY 60s FREE` offer after reaching 1 minute of driving or beating a personal speed record (after 20s in session). It auto-hides after 16 seconds (pausing if focused), never steals driving focus, never overlaps modals or the Ko-fi support popup, and logs `god_trial_nudge_shown`, `god_trial_nudge_click`, and `god_trial_nudge_dismiss` in GA4.
+
+### Changed & Fixed
+
+- **One-Shot Ko-fi Checkout Return Prompt**: Fixed a UX bug where returning to the browser tab after clicking a Ko-fi checkout link without purchasing could reopen the Pro modal repeatedly for up to 6 hours. Pending checkout state is now consumed once on return (`consumePendingCheckout`) with a 45-minute window.
+- **Pro Email Activation Polish & Instant Trial Exit**: Prevented duplicate activation submissions while checking or holding `Enter`, stopped logging empty/invalid submissions as `pro_activation_attempt`, improved Ko-fi retry guidance, and ensured toggling God Mode off in Settings immediately ends an active trial while restoring saved map/3D preferences.
+
 ## [1.2.7] (2026-11-28)
 
 ### Added
