@@ -83,6 +83,7 @@ export function initControls() {
             }
         }
 
+        if (!e || typeof e.key !== 'string') return;
         const key = e.key.toLowerCase();
         if (e.ctrlKey || e.metaKey) return;
 
@@ -213,6 +214,7 @@ export function initControls() {
     });
 
     window.addEventListener('keyup', (e) => {
+        if (!e || typeof e.key !== 'string') return;
         const key = e.key.toLowerCase();
         let mappedKey = key;
         if (e.code === 'KeyW' || e.code === 'ArrowUp') mappedKey = 'w';

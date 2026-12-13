@@ -607,12 +607,16 @@ export function initMultiplayer() {
                 if (!isManualDisconnect) {
                     if (window.reconnectTimeout) clearTimeout(window.reconnectTimeout);
                     window.reconnectTimeout = setTimeout(() => {
-                        if (!isManualDisconnect && client)
-                            client.connect({
-                                onSuccess: onConnectSuccess,
-                                onFailure: onConnectFailure,
-                                useSSL: true
-                            });
+                        if (!isManualDisconnect && client) {
+                            try {
+                                if (typeof client.isConnected === 'function' && client.isConnected()) return;
+                                client.connect({
+                                    onSuccess: onConnectSuccess,
+                                    onFailure: onConnectFailure,
+                                    useSSL: true
+                                });
+                            } catch (_e) {}
+                        }
                     }, 3000);
                 }
             };

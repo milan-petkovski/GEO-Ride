@@ -164,8 +164,20 @@ export function setup3DVehicleLayer(map) {
 
             this.buildVehicle(state.activeVehicle);
             this.map = map;
-            this.renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: false });
-            this.renderer.autoClear = false;
+            if (
+                !gl ||
+                (typeof gl.isContextLost === 'function' && gl.isContextLost()) ||
+                (typeof gl.getContextAttributes === 'function' && !gl.getContextAttributes())
+            ) {
+                this.renderer = null;
+                return;
+            }
+            try {
+                this.renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: false });
+                this.renderer.autoClear = false;
+            } catch (_e) {
+                this.renderer = null;
+            }
         },
         buildVehicle: function (type) {
             const THREE = getThree();
@@ -558,7 +570,7 @@ export function setup3DVehicleLayer(map) {
         },
         render: function (gl, matrix) {
             const THREE = getThree();
-            if (!THREE) return;
+            if (!THREE || !this.renderer) return;
             const mc = mapboxgl.MercatorCoordinate.fromLngLat([state.lng, state.lat], 0);
             this.modelTransform.scale = mc.meterInMercatorCoordinateUnits();
 

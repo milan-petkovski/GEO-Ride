@@ -153,7 +153,7 @@
                         "mainEntityOfPage": "https://playgeoride.com/play",
                         "datePublished": "2026-05-08",
                         "dateModified": "2026-11-02",
-                        "softwareVersion": "1.2.8",
+                        "softwareVersion": "1.2.9",
                         "image": [
                             "https://playgeoride.com/images/og.jpg",
                             "https://playgeoride.com/images/wow.jpg",
@@ -1372,7 +1372,7 @@
                                 type="button"
                                 title="View Changelog"
                             >
-                                v1.2.8 &bull; CHANGELOG
+                                v1.2.9 &bull; CHANGELOG
                             </button>
                         </div>
                     </div>
@@ -3320,6 +3320,14 @@
                             <span class="sx-label">RELEASE CHANGELOG &amp; VERSION HISTORY</span>
                             <div class="sx-about-changelog">
                                 <div class="sx-about-cl-row">
+                                    <span class="sx-about-cl-ver">v1.2.9 (December 2026)</span>
+                                    <span class="sx-about-cl-txt"
+                                        >WebGL &amp; Mapbox Startup Fallback Screen, iOS Safari &amp; Keyboard Stability
+                                        Fixes, Worker &amp; MQTT Hardening, Pro Activation Rate Limiting, and Cleaner
+                                        Error Telemetry.</span
+                                    >
+                                </div>
+                                <div class="sx-about-cl-row">
                                     <span class="sx-about-cl-ver">v1.2.8 (December 2026)</span>
                                     <span class="sx-about-cl-txt"
                                         >One-Time In-Game God Mode Trial Nudge on Driving Milestones, One-Shot Ko-fi
@@ -3411,10 +3419,41 @@
                                 <article class="changelog-entry">
                                     <div class="changelog-entry-head">
                                         <div class="changelog-tags">
-                                            <span class="changelog-version">v1.2.8</span>
+                                            <span class="changelog-version">v1.2.9</span>
                                             <span class="changelog-tag-latest">LATEST</span>
                                         </div>
                                         <time class="changelog-date">Current Release</time>
+                                    </div>
+                                    <h3 class="changelog-heading">
+                                        Stability Hardening, WebGL Fallback &amp; Pro Anti-Spam Protection
+                                    </h3>
+                                    <ul class="changelog-items">
+                                        <li>
+                                            <strong>Graceful WebGL &amp; Mapbox Fallback:</strong> Devices without
+                                            active WebGL or on restricted networks now get a clear status card with a
+                                            one-click Retry button instead of a stalled loading screen.
+                                        </li>
+                                        <li>
+                                            <strong>Mobile, Safari &amp; Multiplayer Stability:</strong> Fixed keyboard
+                                            autofill crashes on mobile, guarded Three.js against lost WebGL contexts on
+                                            iOS Safari, hardened the physics worker and Service Worker cache, and
+                                            prevented duplicate MQTT reconnect errors.
+                                        </li>
+                                        <li>
+                                            <strong>Pro Activation Rate Limit &amp; Security:</strong> Added a cooldown
+                                            and 5-attempt rate limit on Pro email lookups, blocked unauthorized
+                                            <code>?vehicle=god</code> URL spawning, and filtered third-party extension
+                                            noise from telemetry.
+                                        </li>
+                                    </ul>
+                                </article>
+
+                                <article class="changelog-entry">
+                                    <div class="changelog-entry-head">
+                                        <div class="changelog-tags">
+                                            <span class="changelog-version">v1.2.8</span>
+                                        </div>
+                                        <time class="changelog-date">December 2026</time>
                                     </div>
                                     <h3 class="changelog-heading">
                                         In-Game God Mode Trial Offer &amp; Ko-fi Checkout UX Fixes

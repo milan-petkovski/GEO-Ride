@@ -59,7 +59,7 @@ trackWebVitals();
 trackAIReferral();
 trackEvent('session_start', {
     platform: 'web',
-    version: '1.2.1',
+    version: '1.2.9',
     resolution: `${window.innerWidth}x${window.innerHeight}`
 });
 
@@ -88,7 +88,7 @@ if (!isNaN(paramLat) && !isNaN(paramLng) && paramLat >= -90 && paramLat <= 90 &&
     }
 }
 
-if (paramVehicle && ['car', 'truck', 'bus', 'god'].includes(paramVehicle)) {
+if (paramVehicle && (['car', 'truck', 'bus'].includes(paramVehicle) || (paramVehicle === 'god' && state.isPro))) {
     state.activeVehicle = paramVehicle;
 }
 
@@ -198,7 +198,17 @@ const mapboxToken = (import.meta.env.VITE_MAPBOX_TOKEN || import.meta.env.MAPBOX
 if (!mapboxToken) {
     console.warn('GEO Ride: VITE_MAPBOX_TOKEN is missing. Please check your .env configuration.');
 }
-mapboxgl.accessToken = mapboxToken;
+
+function showStartupFallback(title, message, reason) {
+    if (window.loadingSimInterval) clearInterval(window.loadingSimInterval);
+    if (window.loadingTipInterval) clearInterval(window.loadingTipInterval);
+    trackEvent('startup_blocked', { reason });
+    const overlayEl = document.getElementById('loading-overlay');
+    if (!overlayEl) return;
+    overlayEl.classList.remove('fade-out', 'hidden');
+    overlayEl.style.display = 'flex';
+    overlayEl.innerHTML = `<div style="max-width:420px;padding:28px 24px;text-align:center;color:#f8fafc;font-family:Outfit,sans-serif;background:rgba(10,14,26,0.92);border:1px solid rgba(0,242,255,0.3);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,0.6)"><h2 style="margin:0 0 10px;font-family:Rajdhani,sans-serif;font-size:1.5rem;letter-spacing:1px;color:#00f2ff">${title}</h2><p style="margin:0 0 18px;font-size:0.92rem;line-height:1.5;color:rgba(248,250,252,0.78)">${message}</p><button type="button" onclick="window.location.reload()" style="padding:10px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#00f2ff,#a855f7);color:#040610;font-family:Rajdhani,sans-serif;font-size:0.95rem;font-weight:800;letter-spacing:1px;cursor:pointer">RETRY</button></div>`;
+}
 
 // Singleton Map Reference Pattern: strictly prevents duplicate Mapbox Map Loads across re-renders/evaluations
 const mapRef = {
@@ -213,30 +223,49 @@ const mapRef = {
 let map = mapRef.current;
 const isReusedInstance = Boolean(map);
 
-if (!map) {
-    map = new mapboxgl.Map({
-        container: 'map',
-        style: `mapbox://styles/mapbox/${state.mapStyle}`,
-        center: [state.lng, state.lat],
-        zoom: !isNaN(paramZoom) && paramZoom >= 1 && paramZoom <= 22 ? paramZoom : INITIAL_ZOOM,
-        pitch: 65,
-        bearing: state.bearing,
-        interactive: false,
-        attributionControl: false,
-        maxTileCacheSize: state.performance.lowEnd ? 50 : 120,
-        fadeDuration: 100,
-        crossSourceCollisions: false,
-        collectResourceTiming: false,
-        pixelRatio: state.performance.eliteEnd
-            ? Math.min(window.devicePixelRatio || 1, 2.0)
-            : state.performance.lowEnd
-              ? 1.0
-              : Math.min(window.devicePixelRatio || 1, 1.3),
-        antialias: !state.performance.lowEnd
-    });
+if (typeof mapboxgl === 'undefined') {
+    showStartupFallback(
+        'MAP ENGINE BLOCKED',
+        'Could not load the 3D map library. Check your internet connection or disable strict network blockers, then tap Retry.',
+        'mapbox_unavailable'
+    );
+} else {
+    mapboxgl.accessToken = mapboxToken;
+    if (!map) {
+        try {
+            map = new mapboxgl.Map({
+                container: 'map',
+                style: `mapbox://styles/mapbox/${state.mapStyle}`,
+                center: [state.lng, state.lat],
+                zoom: !isNaN(paramZoom) && paramZoom >= 1 && paramZoom <= 22 ? paramZoom : INITIAL_ZOOM,
+                pitch: 65,
+                bearing: state.bearing,
+                interactive: false,
+                attributionControl: false,
+                maxTileCacheSize: state.performance.lowEnd ? 50 : 120,
+                fadeDuration: 100,
+                crossSourceCollisions: false,
+                collectResourceTiming: false,
+                pixelRatio: state.performance.eliteEnd
+                    ? Math.min(window.devicePixelRatio || 1, 2.0)
+                    : state.performance.lowEnd
+                      ? 1.0
+                      : Math.min(window.devicePixelRatio || 1, 1.3),
+                antialias: !state.performance.lowEnd
+            });
 
-    map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right');
-    mapRef.current = map;
+            map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right');
+            mapRef.current = map;
+        } catch (err) {
+            console.warn('GEO Ride: WebGL / Map initialization failed:', err);
+            map = null;
+            showStartupFallback(
+                'WEBGL UNAVAILABLE',
+                'Your browser could not start 3D WebGL graphics. Enable Hardware Acceleration in browser settings or open GEO Ride in Chrome, Edge, or Safari.',
+                'webgl_unavailable'
+            );
+        }
+    }
 }
 
 // Expose globally
@@ -244,7 +273,7 @@ window.map = map;
 window.THREE = typeof THREE !== 'undefined' ? THREE : window.THREE;
 
 // Instantly update progress target to 60% since app.js has loaded
-if (window.setLoadingTarget) {
+if (map && window.setLoadingTarget) {
     window.setLoadingTarget(60);
 }
 
@@ -319,7 +348,7 @@ function finishLoading() {
 }
 
 // Attach map loading and style listeners strictly once per map instance
-if (!isReusedInstance) {
+if (map && !isReusedInstance) {
     let loadedDataCount = 0;
     map.on('data', (e) => {
         if (e.isSourceLoaded) {
@@ -476,7 +505,7 @@ function update(time) {
 }
 
 // Initialize components strictly once per session
-if (!isReusedInstance) {
+if (map && !isReusedInstance) {
     initUI(map);
     initControls();
 

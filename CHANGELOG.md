@@ -5,6 +5,14 @@ All notable changes to **GEO Ride** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.9] (2026-12-13)
+
+### Fixed & Hardened
+
+- **Startup Resilience (WebGL & Mapbox Fallback)**: Added a clean fallback overlay with a one-click `RETRY` action when WebGL cannot initialize or the Mapbox CDN is blocked, preventing frozen loading screens and uncaught `mapboxgl` / WebGL errors (`app.js`).
+- **Keyboard, Worker, Three.js & MQTT Stability**: Guarded keyboard listeners against autofill/mobile events with undefined `e.key` (`js/controls.js`), switched `physics.worker.js` to a classic worker with an error boundary (`js/physics.js`), protected `THREE.WebGLRenderer` against lost/null WebGL contexts on iOS Safari (`js/three-manager.js`), guarded MQTT reconnects against already-connected state (`js/multiplayer.js`), and silenced duplicate Service Worker cache write rejections (`public/sw.js`, `georide-v9`).
+- **Pro Activation Anti-Spam & URL Guard**: Added a client-side rate limit (4s cooldown, max 5 failed attempts per 10 minutes) on Pro email activation (`js/ui.js`), blocked unauthorized `?vehicle=god` URL spawning for free users (`app.js`), and filtered third-party browser extension/proxy noise from error telemetry (`js/analytics.js`).
+
 ## [1.2.8] (2026-12-02)
 
 ### Added

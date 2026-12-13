@@ -20,11 +20,15 @@ let lastCollisionTrackTime = 0;
 let physicsWorker = null;
 if (typeof window !== 'undefined' && typeof window.Worker !== 'undefined') {
     try {
-        physicsWorker = new Worker(new URL('./physics.worker.js', import.meta.url), { type: 'module' });
+        physicsWorker = new Worker(new URL('./physics.worker.js', import.meta.url));
         physicsWorker.onmessage = (e) => {
             if (e.data && e.data.type === 'TRAJECTORY_RESULT') {
                 state.predictedTrajectory = e.data.payload.trajectory;
             }
+        };
+        physicsWorker.onerror = (err) => {
+            err?.preventDefault?.();
+            physicsWorker = null;
         };
     } catch (_e) {
         // Fallback gracefully if workers are disabled

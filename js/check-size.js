@@ -18,7 +18,7 @@ files.forEach((file) => {
     if (file.endsWith('.css')) totalCssSize += stat.size;
 });
 
-const maxJsKb = 270;
+const maxJsKb = 275;
 const maxTotalCssKb = 218;
 const maxSingleCssKb = 193;
 

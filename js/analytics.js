@@ -50,8 +50,12 @@ export const getDeviceType = () => {
 const reportedErrors = new Set();
 const MAX_ERROR_EVENTS_PER_SESSION = 15;
 
+const IGNORED_ERROR_PATTERN =
+    /Script error\.|chrome-extension:\/\/|moz-extension:\/\/|MetaMask|iabjs:\/\/|__uv\.\$wrap|ToolbarStatus/i;
+
 export const trackErrorOnce = (eventName, description, extra = {}) => {
     const text = String(description || 'unknown').slice(0, 300);
+    if (IGNORED_ERROR_PATTERN.test(text)) return;
     const key = `${eventName}|${text}`;
     if (reportedErrors.has(key) || reportedErrors.size >= MAX_ERROR_EVENTS_PER_SESSION) return;
     reportedErrors.add(key);

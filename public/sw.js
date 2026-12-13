@@ -1,4 +1,4 @@
-const CACHE_NAME = 'georide-v8';
+const CACHE_NAME = 'georide-v9';
 const ASSETS = ['/', '/index.html', '/play.html', '/favicon.png', '/manifest.webmanifest', '/manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -46,9 +46,10 @@ self.addEventListener('fetch', (e) => {
                 .then((response) => {
                     if (response && response.status === 200) {
                         const responseToCache = response.clone();
-                        caches.open(CACHE_NAME).then((cache) => {
-                            cache.put(e.request, responseToCache);
-                        });
+                        caches
+                            .open(CACHE_NAME)
+                            .then((cache) => cache.put(e.request, responseToCache))
+                            .catch(() => {});
                     }
                     return response;
                 })
@@ -75,9 +76,10 @@ self.addEventListener('fetch', (e) => {
                 .then((response) => {
                     if (response && response.status === 200 && response.type === 'basic') {
                         const responseToCache = response.clone();
-                        caches.open(CACHE_NAME).then((cache) => {
-                            cache.put(e.request, responseToCache);
-                        });
+                        caches
+                            .open(CACHE_NAME)
+                            .then((cache) => cache.put(e.request, responseToCache))
+                            .catch(() => {});
                     }
                     return response;
                 })

@@ -2011,8 +2011,55 @@ export function initUI(map) {
                 trackEvent('pro_checkout_return', { plan: pending.plan || '' });
             });
         }
+        const PRO_ACT_RL_KEY = 'geo_ride_pro_act_rl';
+        const PRO_ACT_MAX_ATTEMPTS = 5;
+        const PRO_ACT_WINDOW_MS = 10 * 60 * 1000;
+        const PRO_ACT_COOLDOWN_MS = 4000;
+
+        const readProActivationAttempts = () => {
+            try {
+                const raw = localStorage.getItem(PRO_ACT_RL_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(arr)) return [];
+                const cutoff = Date.now() - PRO_ACT_WINDOW_MS;
+                return arr.filter((ts) => typeof ts === 'number' && ts > cutoff);
+            } catch (_e) {
+                return [];
+            }
+        };
+
+        const recordFailedProActivation = () => {
+            try {
+                const recent = readProActivationAttempts();
+                recent.push(Date.now());
+                localStorage.setItem(PRO_ACT_RL_KEY, JSON.stringify(recent.slice(-PRO_ACT_MAX_ATTEMPTS)));
+            } catch (_e) {}
+        };
+
+        const clearProActivationAttempts = () => {
+            try {
+                localStorage.removeItem(PRO_ACT_RL_KEY);
+            } catch (_e) {}
+        };
+
         const handleActivation = async () => {
             if (proActivateBtn.disabled) return;
+            const now = Date.now();
+            const recentAttempts = readProActivationAttempts();
+            if (recentAttempts.length >= PRO_ACT_MAX_ATTEMPTS) {
+                const waitSec = Math.max(1, Math.ceil((recentAttempts[0] + PRO_ACT_WINDOW_MS - now) / 1000));
+                const waitLabel = waitSec >= 60 ? `${Math.ceil(waitSec / 60)} min` : `${waitSec}s`;
+                showActivationStatus(`Too many failed attempts. Please wait ${waitLabel} and try again.`, 'error');
+                showToast('TOO MANY ATTEMPTS', `Please wait ${waitLabel} before trying another email.`);
+                return;
+            }
+            const lastAttempt = recentAttempts[recentAttempts.length - 1] || 0;
+            if (lastAttempt && now - lastAttempt < PRO_ACT_COOLDOWN_MS) {
+                const waitSec = Math.max(1, Math.ceil((PRO_ACT_COOLDOWN_MS - (now - lastAttempt)) / 1000));
+                showActivationStatus(`Please wait ${waitSec}s before trying again.`, 'info');
+                return;
+            }
+
             const val = proKeyInput.value.trim().toLowerCase();
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!val || !emailRegex.test(val)) {
@@ -2031,6 +2078,7 @@ export function initUI(map) {
             try {
                 const res = await activateProSession(val);
                 if (res && res.is_pro) {
+                    clearProActivationAttempts();
                     setProStatus(true);
                     updateToggleStates();
                     localStorage.setItem('geo_ride_pro_email', val);
@@ -2049,6 +2097,7 @@ export function initUI(map) {
                     if (haptics) haptics.success();
                     setTimeout(() => closeProModal(), 1400);
                 } else {
+                    recordFailedProActivation();
                     showActivationStatus(
                         'No active Pro plan found. Just paid on Ko-fi? Wait 10s and retry, or pick a plan below.',
                         'error'
