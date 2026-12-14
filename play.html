@@ -153,7 +153,7 @@
                         "mainEntityOfPage": "https://playgeoride.com/play",
                         "datePublished": "2026-05-08",
                         "dateModified": "2026-11-02",
-                        "softwareVersion": "1.2.9",
+                        "softwareVersion": "1.2.10",
                         "image": [
                             "https://playgeoride.com/images/og.jpg",
                             "https://playgeoride.com/images/wow.jpg",
@@ -1372,7 +1372,7 @@
                                 type="button"
                                 title="View Changelog"
                             >
-                                v1.2.9 &bull; CHANGELOG
+                                v1.2.10 &bull; CHANGELOG
                             </button>
                         </div>
                     </div>
@@ -3320,6 +3320,14 @@
                             <span class="sx-label">RELEASE CHANGELOG &amp; VERSION HISTORY</span>
                             <div class="sx-about-changelog">
                                 <div class="sx-about-cl-row">
+                                    <span class="sx-about-cl-ver">v1.2.10 (December 2026)</span>
+                                    <span class="sx-about-cl-txt"
+                                        >Google AdSense Compliance (`ads.txt`, CSP, Privacy Disclosures), Service Worker
+                                        v10 Crawler Bypass, Error Telemetry Message Fix, Expanded AI Referral Tracking,
+                                        and Supabase Plan Alignment.</span
+                                    >
+                                </div>
+                                <div class="sx-about-cl-row">
                                     <span class="sx-about-cl-ver">v1.2.9 (December 2026)</span>
                                     <span class="sx-about-cl-txt"
                                         >WebGL &amp; Mapbox Startup Fallback Screen, iOS Safari &amp; Keyboard Stability
@@ -3419,10 +3427,41 @@
                                 <article class="changelog-entry">
                                     <div class="changelog-entry-head">
                                         <div class="changelog-tags">
-                                            <span class="changelog-version">v1.2.9</span>
+                                            <span class="changelog-version">v1.2.10</span>
                                             <span class="changelog-tag-latest">LATEST</span>
                                         </div>
                                         <time class="changelog-date">Current Release</time>
+                                    </div>
+                                    <h3 class="changelog-heading">
+                                        AdSense Compliance, Service Worker v10 &amp; Telemetry Polish
+                                    </h3>
+                                    <ul class="changelog-items">
+                                        <li>
+                                            <strong>AdSense &amp; Legal Readiness:</strong> Published
+                                            <code>ads.txt</code>, pre-authorized AdSense domains in CSP headers, updated
+                                            Privacy Policy advertising &amp; Consent Mode v2 disclosures, and refreshed
+                                            sitemap metadata.
+                                        </li>
+                                        <li>
+                                            <strong>Service Worker v10 &amp; Error Filtering:</strong> Excluded crawler
+                                            metadata files from offline caching, fixed offline fetch error responses,
+                                            and restored full error message reporting on <code>app_error</code> so
+                                            extension noise is cleanly filtered.
+                                        </li>
+                                        <li>
+                                            <strong>AI Referral &amp; Plan Sync:</strong> Added Doubao, DeepSeek, and
+                                            Grok AI referral tracking and aligned Supabase Pro plan metadata with active
+                                            simulator features.
+                                        </li>
+                                    </ul>
+                                </article>
+
+                                <article class="changelog-entry">
+                                    <div class="changelog-entry-head">
+                                        <div class="changelog-tags">
+                                            <span class="changelog-version">v1.2.9</span>
+                                        </div>
+                                        <time class="changelog-date">December 2026</time>
                                     </div>
                                     <h3 class="changelog-heading">
                                         Stability Hardening, WebGL Fallback &amp; Pro Anti-Spam Protection

@@ -5,6 +5,18 @@ All notable changes to **GEO Ride** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.10] (2026-12-14)
+
+### Added & Improved
+
+- **Google AdSense & Legal Readiness**: Added `public/ads.txt` (`pub-4443858795236033`), pre-authorized Google AdSense domains in `netlify.toml` CSP with dedicated `/ads.txt` caching headers, updated `privacy.html` with Google AdSense / Consent Mode v2 cookie disclosures and opt-out links, synced legal dates across `privacy.html`, `terms.html`, and `refund.html`, and refreshed `public/sitemap.xml` timestamps.
+- **Expanded AI Search Referral Tracking**: Added `doubao.com`, `deepseek.com`, and `grok.com` to `AI_REFERRAL_DOMAINS` in `js/analytics.js`, backed by new unit tests in `tests/analytics.test.js`.
+
+### Fixed
+
+- **Global Error Telemetry & Service Worker Hardening**: Fixed `app.js` global error reporting so `app_error` includes `event.message` and properly filters third-party `Script error.` / browser extension noise; upgraded `public/sw.js` (`georide-v10`) to bypass crawler metadata files (`/ads.txt`, `/robots.txt`, `/sitemap.xml`, `/llms*.txt`) and return `Response.error()` on offline asset misses instead of `undefined`.
+- **Database Plan Feature Alignment**: Cleaned stale draft feature descriptions in Supabase `public.georide_plans` (`pro_monthly`, `pro_yearly`, `pro_lifetime`) to accurately reflect live GEO Ride Pro privileges.
+
 ## [1.2.9] (2026-12-13)
 
 ### Fixed & Hardened

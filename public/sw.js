@@ -1,5 +1,15 @@
-const CACHE_NAME = 'georide-v9';
+const CACHE_NAME = 'georide-v10';
 const ASSETS = ['/', '/index.html', '/play.html', '/favicon.png', '/manifest.webmanifest', '/manifest.json'];
+const BYPASS_PATHS = [
+    '/api/',
+    '/socket.io',
+    '/ads.txt',
+    '/robots.txt',
+    '/sitemap.xml',
+    '/llms.txt',
+    '/llms-full.txt',
+    '/georide-indexnow-key.txt'
+];
 
 self.addEventListener('install', (e) => {
     self.skipWaiting();
@@ -28,8 +38,8 @@ self.addEventListener('fetch', (e) => {
     const url = e.request.url;
     const isLocal = url.startsWith(self.location.origin);
 
-    // ONLY cache local GET requests and never intercept multiplayer, socket, or API calls
-    if (e.request.method !== 'GET' || !isLocal || url.includes('/api/') || url.includes('/socket.io')) {
+    // ONLY cache local GET requests and never intercept multiplayer, socket, API, or crawler metadata files
+    if (e.request.method !== 'GET' || !isLocal || BYPASS_PATHS.some((p) => url.includes(p))) {
         return;
     }
 
@@ -84,7 +94,7 @@ self.addEventListener('fetch', (e) => {
                     return response;
                 })
                 .catch(() => {
-                    return undefined;
+                    return Response.error();
                 });
         })
     );

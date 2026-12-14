@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { trackEvent, trackError, initConsentMode, trackWebVitals } from '../js/analytics.js';
+import {
+    trackEvent,
+    trackError,
+    trackErrorOnce,
+    trackAIReferral,
+    initConsentMode,
+    trackWebVitals
+} from '../js/analytics.js';
 
 test('analytics dataLayer initializes and tracks custom events with sanitized location metadata', () => {
     globalThis.window = globalThis.window || {};
@@ -90,5 +97,43 @@ test('analytics unhandledrejection listener triggers exception tracking', () => 
         globalThis.window.onunhandledrejection({ reason: 'Network failure' });
         const lastEvent = globalThis.window.dataLayer[globalThis.window.dataLayer.length - 1];
         assert.strictEqual(lastEvent.description, 'Unhandled Rejection: Network failure');
+    }
+});
+
+test('analytics trackErrorOnce filters third-party noise and deduplicates identical errors', () => {
+    globalThis.window = globalThis.window || {};
+    globalThis.window.dataLayer = [];
+    globalThis.window.location = { href: 'https://playgeoride.com/play', pathname: '/play' };
+
+    trackErrorOnce('app_error', 'Script error. at :0');
+    trackErrorOnce('app_error', 'TypeError at chrome-extension://abcdef/content.js:12');
+    trackErrorOnce('app_error', 'MetaMask failed to connect');
+    trackErrorOnce('app_error', '__uv.$wrap error');
+    assert.strictEqual(globalThis.window.dataLayer.length, 0);
+
+    trackErrorOnce('app_error', 'Real simulator error at app.js:99');
+    trackErrorOnce('app_error', 'Real simulator error at app.js:99');
+    assert.strictEqual(globalThis.window.dataLayer.length, 1);
+    assert.strictEqual(globalThis.window.dataLayer[0].event, 'app_error');
+});
+
+test('analytics trackAIReferral detects ChatGPT, Doubao, DeepSeek, and Grok referrals', () => {
+    const origDoc = globalThis.document;
+    globalThis.window = globalThis.window || {};
+    globalThis.window.dataLayer = [];
+    globalThis.window.location = { href: 'https://playgeoride.com/play', pathname: '/play', search: '' };
+
+    try {
+        for (const [ref, expected] of [
+            ['https://chatgpt.com/', 'chatgpt'],
+            ['https://www.doubao.com/chat/', 'doubao'],
+            ['https://chat.deepseek.com/', 'deepseek'],
+            ['https://grok.com/', 'grok']
+        ]) {
+            globalThis.document = { referrer: ref };
+            assert.strictEqual(trackAIReferral(), expected);
+        }
+    } finally {
+        globalThis.document = origDoc;
     }
 });

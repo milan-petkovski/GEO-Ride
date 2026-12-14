@@ -46,7 +46,7 @@ const firedPlaytime = new Set();
 // Global Production Error Boundary Handler
 window.addEventListener('error', (event) => {
     console.error('GEO Ride Global Error:', event.error || event.message);
-    trackErrorOnce('app_error', ` at ${event.filename}:${event.lineno}`);
+    trackErrorOnce('app_error', `${event.message || 'Error'} at ${event.filename || ''}:${event.lineno || 0}`);
 });
 
 window.addEventListener('unhandledrejection', (event) => {
@@ -59,7 +59,7 @@ trackWebVitals();
 trackAIReferral();
 trackEvent('session_start', {
     platform: 'web',
-    version: '1.2.9',
+    version: '1.2.10',
     resolution: `${window.innerWidth}x${window.innerHeight}`
 });
 

@@ -192,7 +192,7 @@ flowchart TD
 - **Audio**: Procedural Web Audio API sound synthesis (engine revs, braking, tire squeal, horn).
 - **Network**: MQTT over secure WebSockets with client-side rate limiting and input sanitization.
 - **Privacy & Compliance**: Google Consent Mode v2 with default denied analytics and an unobtrusive local consent banner.
-- **Security**: Subresource Integrity (SRI) on external CDNs and hardened Content Security Policy.
+- **Security & Resilience**: Subresource Integrity (SRI) on external CDNs, hardened Content Security Policy, WebGL/Mapbox startup fallback recovery, and client-side Pro activation rate limiting.
 
 ---
 

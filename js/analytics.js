@@ -117,6 +117,9 @@ const AI_REFERRAL_DOMAINS = [
     { match: 'bard.google.com', engine: 'gemini' },
     { match: 'copilot.microsoft.com', engine: 'copilot' },
     { match: 'claude.ai', engine: 'claude' },
+    { match: 'doubao.com', engine: 'doubao' },
+    { match: 'deepseek.com', engine: 'deepseek' },
+    { match: 'grok.com', engine: 'grok' },
     { match: 'you.com', engine: 'you' },
     { match: 'phind.com', engine: 'phind' }
 ];
