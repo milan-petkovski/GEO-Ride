@@ -18,10 +18,10 @@
       <img src="https://img.shields.io/badge/Website-playgeoride.com-00f2ff?style=flat-square" alt="Website" />
     </a>
     <a href="https://github.com/milan-petkovski/GEO-Ride/blob/main/CHANGELOG.md">
-      <img src="https://img.shields.io/badge/Version-v1.2.9-00f2ff?style=flat-square" alt="Version" />
+      <img src="https://img.shields.io/badge/Version-v1.2.10-00f2ff?style=flat-square" alt="Version" />
     </a>
     <a href="#local-development-setup">
-      <img src="https://img.shields.io/badge/Tests-129%2F129%20Passing-brightgreen?style=flat-square" alt="Tests" />
+      <img src="https://img.shields.io/badge/Tests-131%2F131%20Passing-brightgreen?style=flat-square" alt="Tests" />
     </a>
     <a href="https://github.com/milan-petkovski/GEO-Ride/blob/main/LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" />
