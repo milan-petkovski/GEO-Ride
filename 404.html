@@ -252,6 +252,34 @@
                 line-height: 1;
                 transform: translateY(-0.5px);
             }
+            .nav-menu {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .nav-menu a {
+                font-family: var(--font-hud);
+                font-size: 0.92rem;
+                font-weight: 700;
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                color: var(--text-dim);
+                text-decoration: none;
+                min-height: 44px;
+                min-width: 44px;
+                padding: 10px 14px;
+                border-radius: 10px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transition:
+                    color 0.2s ease,
+                    background-color 0.2s ease;
+            }
+            .nav-menu a:hover {
+                color: #ffffff;
+                background: rgba(0, 242, 255, 0.08);
+            }
             .nav-actions {
                 display: flex;
                 align-items: center;
@@ -644,6 +672,13 @@
                 </span>
             </div>
 
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <a href="/">Home</a>
+                <a href="/guides">Guides</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+
             <div class="nav-actions">
                 <a
                     href="/play"
@@ -762,7 +797,7 @@
             <div class="hud-footer-content">
                 <div class="hud-footer-left">
                     <p class="footer-copy">
-                        &copy; 2026 GEO Ride.
+                        &copy; <span data-current-year>2026</span> GEO Ride.
                         <a
                             href="https://milanwebportal.com/izrada-web-sajtova"
                             target="_blank"
@@ -779,6 +814,9 @@
                 <nav class="hud-footer-nav" aria-label="Quick links">
                     <a href="/" class="hud-nav-link">Home</a>
                     <a href="/play" class="hud-nav-link">Simulator</a>
+                    <a href="/guides" class="hud-nav-link">Guides</a>
+                    <a href="/about" class="hud-nav-link">About</a>
+                    <a href="/contact" class="hud-nav-link">Contact</a>
                     <a href="/privacy" class="hud-nav-link">Privacy</a>
                     <a href="/terms" class="hud-nav-link">Terms</a>
                     <a href="/refund" class="hud-nav-link">Refund</a>

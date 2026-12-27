@@ -1,26 +1,71 @@
 import { defineConfig, loadEnv } from 'vite';
 import { resolve } from 'path';
 
+function cleanUrlRewriteMiddleware(req, _res, next) {
+    if (req.url) {
+        const [pathname, query = ''] = req.url.split('?');
+        const clean = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+        const routes = new Set([
+            '/play',
+            '/privacy',
+            '/terms',
+            '/refund',
+            '/about',
+            '/contact',
+            '/guides',
+            '/guides/drift-physics',
+            '/guides/vehicles-comparison',
+            '/guides/performance-settings',
+            '/guides/multiplayer-guide',
+            '/guides/monaco-grand-prix',
+            '/guides/nurburgring-nordschleife',
+            '/guides/stelvio-pass-transfagarasan',
+            '/guides/tokyo-shuto-belgrade'
+        ]);
+        if (routes.has(clean)) {
+            req.url = `${clean}.html${query ? `?${query}` : ''}`;
+        }
+    }
+    next();
+}
+
 function landingOptimizationPlugin() {
     return {
         name: 'landing-optimization-plugin',
         enforce: 'post',
+        configureServer(server) {
+            server.middlewares.use(cleanUrlRewriteMiddleware);
+        },
+        configurePreviewServer(server) {
+            server.middlewares.use(cleanUrlRewriteMiddleware);
+        },
         transformIndexHtml(html, ctx) {
             const filename = ctx.filename || '';
-            const isLanding = filename.endsWith('index.html');
-            const isLegal =
-                filename.endsWith('privacy.html') ||
-                filename.endsWith('terms.html') ||
-                filename.endsWith('refund.html') ||
-                filename.endsWith('404.html');
+            const normalized = filename.replace(/\\/g, '/');
+            const isLanding = normalized.endsWith('/index.html') || normalized === 'index.html';
+            const isLegalOrEditorial =
+                normalized.endsWith('/privacy.html') ||
+                normalized.endsWith('/terms.html') ||
+                normalized.endsWith('/refund.html') ||
+                normalized.endsWith('/404.html') ||
+                normalized.endsWith('/about.html') ||
+                normalized.endsWith('/contact.html') ||
+                normalized.endsWith('/guides.html') ||
+                normalized.includes('/guides/');
 
-            if (!isLanding && !isLegal) return html;
+            if (!isLanding && !isLegalOrEditorial) return html;
 
             let out = html;
             if (isLanding) {
                 out = out.replace(
                     /<link rel="stylesheet" crossorigin href="(\.\/assets\/main-[^"]+\.css)">/,
                     '<link id="deferred-css" rel="stylesheet" crossorigin href="$1" media="print"><noscript><link rel="stylesheet" crossorigin href="$1"></noscript>'
+                );
+            }
+            if (isLegalOrEditorial) {
+                out = out.replace(
+                    /(href|src)="(?:\.\.\/|\.\/)(editorial\.css|js\/|images\/|fonts\/|manifest\.json|favicon\.ico)/g,
+                    '$1="/$2'
                 );
             }
 
@@ -65,7 +110,18 @@ export default defineConfig(({ mode }) => {
                     privacy: resolve(rootDir, 'privacy.html'),
                     terms: resolve(rootDir, 'terms.html'),
                     refund: resolve(rootDir, 'refund.html'),
-                    notFound: resolve(rootDir, '404.html')
+                    notFound: resolve(rootDir, '404.html'),
+                    about: resolve(rootDir, 'about.html'),
+                    contact: resolve(rootDir, 'contact.html'),
+                    guides: resolve(rootDir, 'guides.html'),
+                    guideDrift: resolve(rootDir, 'guides/drift-physics.html'),
+                    guideVehicles: resolve(rootDir, 'guides/vehicles-comparison.html'),
+                    guidePerformance: resolve(rootDir, 'guides/performance-settings.html'),
+                    guideMultiplayer: resolve(rootDir, 'guides/multiplayer-guide.html'),
+                    guideMonaco: resolve(rootDir, 'guides/monaco-grand-prix.html'),
+                    guideNurburgring: resolve(rootDir, 'guides/nurburgring-nordschleife.html'),
+                    guideStelvio: resolve(rootDir, 'guides/stelvio-pass-transfagarasan.html'),
+                    guideTokyoBelgrade: resolve(rootDir, 'guides/tokyo-shuto-belgrade.html')
                 },
                 output: {
                     manualChunks(id) {

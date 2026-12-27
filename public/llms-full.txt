@@ -5,6 +5,9 @@ GEO Ride (https://playgeoride.com/play) is a web-native 3D real-world driving si
 
 - **Direct Game URL:** https://playgeoride.com/play
 - **Landing Page URL:** https://playgeoride.com/
+- **Driving Guides Hub:** https://playgeoride.com/guides
+- **About & Architecture:** https://playgeoride.com/about
+- **Contact & Support:** https://playgeoride.com/contact
 - **Creator & Developer:** Milan Petkovski (https://milanwebportal.com)
 - **Current Version:** v1.2.10 (December 2026)
 - **Pricing:** Free to Play (Car, Truck, Bus, all maps, all 17 locations, public multiplayer, plus a free 60-second God Mode trial). Optional Pro Upgrade via Ko-fi ($2.99 for 30-Day Pass, $14.88 for 1-Year Pass at $1.24/mo, or $29.99 one-time Founder Lifetime) unlocks unlimited God Mode, private multiplayer lobbies, Pro crown badge, instant Level 1 roadmap unlock, and priority features.
@@ -57,6 +60,19 @@ Unlike older 2D top-down Google Maps driving demos, GEO Ride offers a full 3D We
 
 ### Does GEO Ride work on Android and iOS mobile devices?
 Yes. Over 45% of active players use mobile devices, with Android and iOS fully supported. The simulator features custom mobile viewport handling, touch pedals, tilt gyroscope steering, and lightweight WebGL scaling tiers (Ultra, Balanced, Eco) to maximize battery life and frame rates.
+
+## Editorial Guides & Official Documentation Pages
+- **Driving Guides Hub (https://playgeoride.com/guides):** Complete index of technical manuals and real-world route guides for GEO Ride.
+- **About GEO Ride (https://playgeoride.com/about):** Story of GEO Ride by Milan Petkovski (Milan Web Portal, Belgrade, Serbia), WebGL 2.0 + Mapbox GL JS v3.3.0 + Three.js r147 engineering stack, privacy-by-default philosophy, and version roadmap.
+- **Contact & Support (https://playgeoride.com/contact):** Support desk (`contact@milanwebportal.com`, 24 to 48 hour response SLA), bug report checklist, Ko-fi Pro pass activation support, GDPR privacy desk, and GitHub link.
+- **Newtonian Drift Physics Guide (https://playgeoride.com/guides/drift-physics):** Deep dive into `AIR_DRAG_FACTOR` (0.98), `NATURAL_FRICTION_DECAY` (0.95), `DRIFT_LATERAL_SLIP_THRESHOLD` (0.4), `DRIFT_BANK_MIN_POINTS` (300), Assisted vs Pro drift modes, x1 to x10 combo timers, skidmarks, and practice circuits.
+- **3D Vehicle Comparison Guide (https://playgeoride.com/guides/vehicles-comparison):** Exact `VEHICLE_CONFIG` metrics (`power`, `brake`, `maxSpeed`, `turnRate`, `steeringWeight`) for Sports Car (250 km/h), Heavy Truck (150 km/h), City Bus (120 km/h), and Pro God Mode (1,000+ km/h), plus the 60-second free God Mode trial (`/play?god_trial=1`).
+- **Performance, 60 FPS & Controls Guide (https://playgeoride.com/guides/performance-settings):** Hardware tier auto-detection (`Eco`, `Balanced`, `Ultra`), Three.js pixel ratios (0.75x/1.0x/2.0x), choosing among WOW 3D / Hybrid / Satellite / Streets, 3D building and terrain FPS tradeoffs, Chromebook/iOS/Android optimization, PWA install, tilt steering, and gamepad controls.
+- **Multiplayer, Pilot Hub & Cloud Sync Guide (https://playgeoride.com/guides/multiplayer-guide):** 5-player Free public lobby vs 10-player Pro private rooms, dual 20 Hz binary WebSockets (with NTP ClockSync and Hermite interpolation) plus HiveMQ MQTT fallback, `Pilot-XXXX` callsigns, Pilot Hub Career XP unlocks (Lv 5 Web Radio, Lv 10 City Discovery Radar, Lv 25 3D Terrain, Lv 50/75/100 titles), daily/weekly challenges, global leaderboards, and Email + PIN Cloud Sync.
+- **Monaco Grand Prix Circuit Guide (https://playgeoride.com/guides/monaco-grand-prix):** 3.337 km, 19-turn Monte Carlo street circuit walkthrough (Sainte Devote, Beau Rivage, Casino Square, Fairmont Hairpin, Tunnel, Nouvelle Chicane, La Rascasse), extruded 3D building collision physics, Chase/Hood/Wide camera strategy, and Sports Car vs City Bus challenge.
+- **Nurburgring Nordschleife Route Guide (https://playgeoride.com/guides/nurburgring-nordschleife):** 20.83 km, 73-turn Green Hell sector breakdown (Flugplatz, Schwedenkreuz, Fuchsröhre, Adenauer Forst, Caracciola-Karussell, Pflanzgarten, and 2.1 km Döttinger Höhe straight) plus Satellite vs Hybrid readability in Eifel forest cover.
+- **Stelvio Pass & Transfagarasan Mountain Guide (https://playgeoride.com/guides/stelvio-pass-transfagarasan):** Dual alpine mastery comparing Italy's Stelvio Pass (2,757 m, 48 north-ramp hairpins) and Romania's Transfăgărășan Highway DN7C (90 km, Bâlea Lake) with linked `drift_banked` combo strategy and 3D Terrain Dawn/Dusk lighting.
+- **Tokyo Shuto, Belgrade Waterfront & Hometown Guide (https://playgeoride.com/guides/tokyo-shuto-belgrade):** Night cruising guide pairing Tokyo Shibuya Crossing and Shuto Expressway / Odaiba Wangan with GEO Ride's home city Belgrade Waterfront (Serbia), covering Night lighting, 4 neon underglow colors, Level 5 synthwave web radio, and searching your own hometown street via Mapbox Geocoding.
 
 ## Technical Specifications & Version History (Aligned with /play Settings > About)
 - **Rendering Stack:** Mapbox GL JS v3.3.0 + Three.js r147 Custom WebGL 2.0 Layer

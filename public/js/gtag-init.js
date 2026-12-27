@@ -60,3 +60,19 @@ window.updateGeoRideConsent = function (granted) {
         loadGtagScript();
     }
 };
+
+function syncCurrentYear() {
+    if (typeof document === 'undefined') return;
+    const year = String(Math.max(2026, new Date().getFullYear()));
+    document.querySelectorAll('[data-current-year]').forEach((el) => {
+        el.textContent = year;
+    });
+}
+
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncCurrentYear, { once: true });
+    } else {
+        syncCurrentYear();
+    }
+}

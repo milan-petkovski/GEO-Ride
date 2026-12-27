@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en" style="background-color: #020205; color: #ffffff">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="google-adsense-account" content="ca-pub-4443858795236033" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-RK7YHSC0NN"></script>
+        <script src="/js/gtag-init.js" defer></script>
+
+        <title>GEO Ride Drift Physics Guide: Slip Angles, Combos &amp; Banking | GEO Ride</title>
+        <meta
+            name="description"
+            content="Master GEO Ride's Newtonian drift physics engine. Learn exact slip angle thresholds, Spacebar handbrake mechanics, x1 to x10 combo timers, 300-point banking rules, and top drift training spots."
+        />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://playgeoride.com/guides/drift-physics" />
+
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="GEO Ride" />
+        <meta property="og:url" content="https://playgeoride.com/guides/drift-physics" />
+        <meta property="og:title" content="GEO Ride Drift Physics Guide: Slip Angles, Combos &amp; Banking" />
+        <meta
+            property="og:description"
+            content="Complete technical breakdown of GEO Ride's Newtonian vehicle dynamics, handbrake slip angles, x1 to x10 drift multipliers, skidmark physics, and training routes."
+        />
+        <meta property="og:image" content="https://playgeoride.com/images/og.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="GEO Ride 3D Driving Simulator Drift Physics Technical Guide" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="GEO Ride Drift Physics Guide: Slip Angles, Combos &amp; Banking" />
+        <meta
+            name="twitter:description"
+            content="Learn how GEO Ride calculates lateral slip, drag decay, Assisted vs Pro drift steering, and x10 combo banking."
+        />
+        <meta name="twitter:image" content="https://playgeoride.com/images/og.jpg" />
+
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="preload" href="/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/outfit-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <script src="/js/cookie-consent.js" defer></script>
+        <link rel="stylesheet" href="/editorial.css" />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "TechArticle",
+                        "@id": "https://playgeoride.com/guides/drift-physics#article",
+                        "headline": "GEO Ride Drift Physics Guide: Newtonian Dynamics, Slip Angles & x10 Combo Banking",
+                        "description": "Deep technical reference explaining GEO Ride's Newtonian vehicle physics constants, Spacebar handbrake slip mechanics, Assisted vs Pro Drift steer assist, x1 to x10 multiplier progression, skidmarks, and top training circuits.",
+                        "inLanguage": "en",
+                        "datePublished": "2026-12-27",
+                        "dateModified": "2026-12-27",
+                        "proficiencyLevel": "Beginner to Expert",
+                        "image": "https://playgeoride.com/images/og.jpg",
+                        "mainEntityOfPage": {
+                            "@type": "WebPage",
+                            "@id": "https://playgeoride.com/guides/drift-physics"
+                        },
+                        "author": {
+                            "@type": "Person",
+                            "name": "Milan Petkovski",
+                            "url": "https://milanwebportal.com/"
+                        },
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "Milan Web Portal",
+                            "url": "https://milanwebportal.com/",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://playgeoride.com/favicon-512.png"
+                            }
+                        }
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "@id": "https://playgeoride.com/guides/drift-physics#breadcrumb",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Home",
+                                "item": "https://playgeoride.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Guides",
+                                "item": "https://playgeoride.com/guides"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "name": "Drift Physics",
+                                "item": "https://playgeoride.com/guides/drift-physics"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "HowTo",
+                        "@id": "https://playgeoride.com/guides/drift-physics#howto",
+                        "name": "How to Chain and Bank a High-Score Drift in GEO Ride",
+                        "description": "Step-by-step technique to initiate, hold, transition, and bank a 300+ point drift combo in GEO Ride.",
+                        "step": [
+                            {
+                                "@type": "HowToStep",
+                                "name": "Build entry speed above 80 km/h",
+                                "text": "Accelerate with W or the GAS pedal in the Sports Car until you exceed 80 km/h so your lateral slip generates fast base points."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "name": "Initiate lateral slip with Spacebar or DRIFT",
+                                "text": "Steer into the corner with A or D and hold Spacebar (or the mobile DRIFT pedal) to drop slip grip from 0.28 to 0.05 and unlock un-damped yaw rotation."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "name": "Transition within the 1.5-second grace window",
+                                "text": "Release Spacebar briefly as you straighten out and flick into the next turn within 1,500 milliseconds to keep your active drift score alive."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "name": "Clear 300 points and straighten cleanly to bank",
+                                "text": "Ensure your live score times your multiplier reaches at least 300 points, avoid 3D building walls, and drive straight for 1.5 seconds to bank the points."
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "@id": "https://playgeoride.com/guides/drift-physics#faq",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Why did my drift shatter instead of banking points in GEO Ride?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "GEO Ride enforces a DRIFT_BANK_MIN_POINTS threshold of 300 points after multiplying by your active combo. Any slide that finishes under 300 points, or ends because you hit a 3D building wall, shatters immediately and awards zero points."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How long does it take to reach the x10 drift multiplier in GEO Ride?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The x10 drift multiplier unlocks at 900 seconds (15 minutes) of cumulative active drift duration. Straight driving decays your combo duration at 0.75 seconds per second, and building collisions cut your remaining combo duration in half."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can you score drift points in God Mode?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. God Mode is excluded from drift scoring and skidmark generation so that the drift leaderboards remain fair across standard road vehicles (Sports Car, Heavy Truck, and City Bus)."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How does Launch Control burnout work in GEO Ride?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Come to a complete stop, hold both W and Spacebar together to charge the burnout bar up to 100 percent, then release Spacebar while still holding W. Your vehicle instantly launches to 75 percent of its top speed."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+    </head>
+    <body>
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+
+        <header id="nav-header">
+            <div class="header-left-wrap">
+                <div class="header-left">
+                    <a href="/" class="logo" aria-label="GEO Ride Home">GEO <span>RIDE</span></a>
+                    <a href="https://milanwebportal.com" target="_blank" rel="noopener" class="author-link"
+                        >BY MILANWEBPORTAL.COM</a
+                    >
+                </div>
+                <span id="nav-live-pill" class="nav-live-pill" title="Current Release Version v1.2.10">
+                    <span class="live-indicator-dot" aria-hidden="true"></span>
+                    <span id="nav-live-text" class="version-text-aligned">v1.2.10</span>
+                </span>
+            </div>
+
+            <nav class="nav-menu" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/guides" aria-current="page">Guides</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/play" id="nav-play-btn" class="btn btn-primary btn-sm">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        width="14"
+                        height="14"
+                        aria-hidden="true"
+                    >
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Play Free
+                </a>
+                <a href="/#pricing" class="btn btn-pro-outline btn-sm">Go Pro</a>
+            </div>
+        </header>
+
+        <main id="main-content" class="ed-main">
+            <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/guides">Guides</a></li>
+                    <li><span aria-current="page">Drift Physics</span></li>
+                </ol>
+            </nav>
+
+            <section class="ed-hero">
+                <span class="ed-eyebrow">TECHNICAL ENGINEERING GUIDE &bull; v1.2.10</span>
+                <h1 class="ed-title">GEO Ride Drift Physics: Slip Angles, Multipliers &amp; Banking</h1>
+                <p class="ed-subtitle">
+                    A code-verified breakdown of GEO Ride's 60 Hz Newtonian physics loop, handbrake slip ratios,
+                    Assisted vs Pro steering, x1 to x10 combo timers, skidmarks, and top practice spots.
+                </p>
+                <div class="ed-meta">
+                    <span>Author: Milan Petkovski</span>
+                    <span>Updated: December 27, 2026</span>
+                    <span>Read time: 5 min</span>
+                </div>
+                <div class="ed-hero-actions">
+                    <a
+                        href="/play?lat=44.809684&amp;lng=20.449425&amp;zoom=17.5&amp;place=Belgrade"
+                        class="btn btn-primary btn-sm"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            width="14"
+                            height="14"
+                            aria-hidden="true"
+                        >
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Test Drift Physics Live
+                    </a>
+                    <a href="/guides/vehicles-comparison" class="btn btn-pro-outline btn-sm">Compare Vehicle Stats</a>
+                </div>
+            </section>
+
+            <div class="ed-layout">
+                <aside class="ed-toc" aria-label="Table of contents">
+                    <div class="ed-toc-title">On This Page</div>
+                    <ol class="ed-toc-list">
+                        <li><a href="#newtonian-constants">Newtonian Constants</a></li>
+                        <li><a href="#slip-mechanics">Handbrake Slip Mechanics</a></li>
+                        <li><a href="#drift-assist">Assisted vs Pro Drift</a></li>
+                        <li><a href="#combo-banking">x1 to x10 Combo Banking</a></li>
+                        <li><a href="#skidmarks-smoke">Skidmarks &amp; Launch Control</a></li>
+                        <li><a href="#training-spots">Best Training Spots</a></li>
+                        <li><a href="#faq">Drift Physics FAQ</a></li>
+                    </ol>
+                </aside>
+
+                <article class="ed-article">
+                    <p>
+                        In GEO Ride, drifting works by separating nose heading (<code>bearing</code>) from physical
+                        momentum direction (<code>travelBearing</code>). Holding <kbd>Space</kbd> on desktop, the
+                        <strong>DRIFT</strong> touch pedal on mobile, or <kbd>RB</kbd>/<kbd>Y</kbd> on a gamepad drops
+                        lateral tire grip from <code>0.28</code> to <code>0.05</code> and removes high-speed steering
+                        damping. Whenever your slip angle exceeds 2.5 degrees above 24 km/h, the engine scores sideways
+                        momentum and banks your total after a 1.5-second grace window, provided it reaches at least
+                        <strong>300 points</strong>.
+                    </p>
+
+                    <div class="ed-stat-grid">
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">0.98</span>
+                            <span class="ed-stat-label">Air Drag Factor</span>
+                        </div>
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">300 PTS</span>
+                            <span class="ed-stat-label">Min Drift Bank</span>
+                        </div>
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">1.5 s</span>
+                            <span class="ed-stat-label">Chain Grace Window</span>
+                        </div>
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">x10</span>
+                            <span class="ed-stat-label">Max Combo Multiplier</span>
+                        </div>
+                    </div>
+
+                    <h2 id="newtonian-constants">1. Newtonian Physics Constants</h2>
+                    <p>
+                        GEO Ride runs delta-time normalized frame steps (<code>dtFinal</code>) alongside an off-thread
+                        Web Worker (<code>physics.worker.js</code>) that pre-computes 10-step trajectory predictions
+                        whenever velocity exceeds <code>0.02</code>. Speed converts via
+                        <code>km/h = floor(|velocity| * 600)</code>, and longitude movement scales by
+                        <code>1 / cos(latitude)</code> so cornering feels identical at any latitude.
+                    </p>
+
+                    <div class="ed-table-wrap" tabindex="0">
+                        <table class="ed-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Constant</th>
+                                    <th scope="col">Value</th>
+                                    <th scope="col">Engine Behavior</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><code>AIR_DRAG_FACTOR</code></th>
+                                    <td><code>0.98</code></td>
+                                    <td>
+                                        Exponential coast decay per tick off throttle (God Mode uses
+                                        <code>0.999</code>).
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>NATURAL_FRICTION_DECAY</code></th>
+                                    <td><code>0.95</code></td>
+                                    <td>Baseline surface rolling resistance decay across paved roads.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>DRIFT_LATERAL_SLIP_THRESHOLD</code></th>
+                                    <td><code>0.4</code></td>
+                                    <td>Lateral slip boundary separating normal grip from active drift state.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>DRIFT_BANK_MIN_POINTS</code></th>
+                                    <td><code>300</code></td>
+                                    <td>Minimum post-multiplier score required to bank; lower runs shatter.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>SKID_MARK_MIN_SPEED_KMH</code></th>
+                                    <td><code>35</code></td>
+                                    <td>
+                                        Reference threshold for tire rubber tracks (live marks start above 30 km/h).
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>STEERING_RETURN_RATE</code></th>
+                                    <td><code>0.85</code></td>
+                                    <td>Self-centering front wheel recovery rate on release.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        With <strong>Suspension Body Roll</strong> enabled in <code>Settings &gt; Driving</code>, the 3D
+                        chassis visually pitches on acceleration and braking and rolls laterally with
+                        <code>steeringAngle * velocity</code>, giving clear feedback on tire load before you pull the
+                        handbrake.
+                    </p>
+
+                    <h2 id="slip-mechanics">2. Spacebar &amp; DRIFT Pedal Slip Mechanics</h2>
+                    <p>
+                        In normal driving, GEO Ride stabilizes straight-line speed with
+                        <code>damping = 1 / (1 + |velocity| * 4.5)</code>, <code>turnPower = 5.5</code>, and
+                        <code>slipGrip = 0.28</code>. Holding <kbd>Space</kbd> (or the touch <strong>DRIFT</strong>
+                        pedal) immediately alters three values:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Damping resets to <code>1.0</code>:</strong> Removes speed-sensitive steering choke
+                            so you can initiate yaw cleanly above 200 km/h.
+                        </li>
+                        <li>
+                            <strong>Turn power jumps to <code>9.0</code>:</strong> Accelerates nose rotation by 63
+                            percent to throw the vehicle sideways into tight hairpins.
+                        </li>
+                        <li>
+                            <strong>Slip grip drops to <code>0.05</code>:</strong> Momentum lags deeply behind heading
+                            with minimal drift speed drag (<code>0.9995</code> per tick).
+                        </li>
+                    </ul>
+                    <p>
+                        Scoring runs whenever <kbd>Space</kbd> is held, slip angle exceeds <strong>2.5 degrees</strong>,
+                        and velocity is above <code>0.04</code> (~24 km/h). Points build at
+                        <code>slipAngle * |velocity| * 0.06</code> per frame (roughly 10 to 25 base points/sec), so
+                        wide, high-speed sweeps outscore slow donuts dramatically.
+                    </p>
+
+                    <h2 id="drift-assist">3. Assisted vs Pro Drift Steer Assist</h2>
+                    <p>
+                        Under <code>Settings &gt; Driving &gt; Drift Steer Assist</code>, choose between
+                        <strong>ASSISTED</strong> (default) and <strong>PRO DRIFT</strong>. Both share identical scoring
+                        formulas and leaderboard eligibility:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>ASSISTED:</strong> Ideal for keyboards, touch pedals, and tilt steering. Smooths
+                            exit stabilization when you release <kbd>Space</kbd> so consecutive switchbacks stay
+                            predictable.
+                        </li>
+                        <li>
+                            <strong>PRO DRIFT:</strong> Built for experienced drivers and analog controllers seeking
+                            manual counter-steer balance through long expressway arcs.
+                        </li>
+                    </ul>
+
+                    <div class="ed-callout">
+                        <strong>Spacebar Feathering Tip:</strong> Do not hold <kbd>Space</kbd> continuously if speed
+                        falls below 60 km/h. Pulse <kbd>Space</kbd> for 0.6 to 1.0 seconds to pitch the car, release
+                        briefly under full <kbd>W</kbd> throttle to rebuild speed, and re-initiate inside the 1.5-second
+                        grace window.
+                    </div>
+
+                    <h2 id="combo-banking">4. x1 to x10 Combo Multipliers: Banking vs Shattering</h2>
+                    <p>
+                        Your multiplier climbs from <strong>x1 to x10</strong> based on cumulative active drift time
+                        (<code>driftComboDuration</code>). Driving straight decays that counter at
+                        <strong>0.75 seconds per second</strong>, letting you connect corners smoothly without losing
+                        your multiplier.
+                    </p>
+
+                    <div class="ed-table-wrap" tabindex="0">
+                        <table class="ed-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tier</th>
+                                    <th scope="col">Active Drift Time</th>
+                                    <th scope="col">Recommended Goal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">x1 / x2</th>
+                                    <td>0 s / 60 s (~1 min)</td>
+                                    <td>Clear 300+ point banks cleanly to build rhythm.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">x3 / x4</th>
+                                    <td>140 s / 240 s (~2.3 to 4 min)</td>
+                                    <td>Completes daily x3+ challenges and High Momentum award.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">x5</th>
+                                    <td>360 s (~6 min)</td>
+                                    <td>Unlocks Max Boost award; bank every few corners to protect score.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">x6 to x8</th>
+                                    <td>480 s to 720 s (8 to 12 min)</td>
+                                    <td>Use open tracks or Satellite style to avoid wall resets.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">x9 / x10</th>
+                                    <td>810 s / 900+ s (13.5 to 15+ min)</td>
+                                    <td>Top leaderboard endurance tier for 100,000+ point runs.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        Two mistakes end a drift with zero payout: finishing below <strong>300 points</strong> after 1.5
+                        seconds straight (under-threshold shatter), or clipping an extruded 3D building wall (probed 3
+                        pixels ahead every second frame), which instantly wipes unbanked points and cuts your
+                        <code>driftComboDuration</code> in half.
+                    </p>
+
+                    <h2 id="skidmarks-smoke">5. Skidmarks, Tire Smoke &amp; Launch Control</h2>
+                    <p>
+                        Holding <kbd>Space</kbd> above 30 km/h (<code>velocity &gt; 0.05</code>) lays dual rear-tire
+                        GeoJSON tracks matched to each vehicle's real axle width and spawns expanding Three.js smoke
+                        spheres. Track history caps by hardware tier (2,000 Elite, 800 Mid, 200 Low). Free players leave
+                        dark rubber (<code>#050505</code>) and gray smoke; <strong>GEO Ride Pro</strong> players leave
+                        neon violet tracks (<code>#bc13fe</code>) and purple smoke (<code>#d980fa</code>).
+                    </p>
+
+                    <div class="ed-callout is-pro">
+                        <strong>Standing Launch Control:</strong> Stop completely, hold <kbd>W</kbd> and
+                        <kbd>Space</kbd> together to charge your burnout bar to 100 percent, then release
+                        <kbd>Space</kbd> while keeping <kbd>W</kbd> held to launch instantaneously to
+                        <strong>75 percent of top speed</strong> (~187 km/h in the Sports Car).
+                    </div>
+
+                    <h2 id="training-spots">6. Best Drift Training Spots</h2>
+                    <ul>
+                        <li>
+                            <strong>Belgrade Waterfront (HQ):</strong> Wide riverside avenues for learning 300-point
+                            banks and 1.5-second transitions.
+                        </li>
+                        <li>
+                            <strong>Silverstone Circuit (UK):</strong> Open high-speed tarmac with minimal buildings,
+                            ideal for safe x7 to x10 endurance grinds.
+                        </li>
+                        <li>
+                            <strong>Stelvio Pass (Italy):</strong> 48 stacked Alpine hairpins built for rhythmic
+                            handbrake pulses.
+                        </li>
+                        <li>
+                            <strong>Tokyo Shuto Expressway (Japan):</strong> Fast sweeping highway arcs that yield
+                            maximum base points per second.
+                        </li>
+                    </ul>
+
+                    <div class="ed-spawn-box">
+                        <div>
+                            <h3>Practice Your Slip Angle Right Now</h3>
+                            <p>
+                                Spawn directly on Silverstone's open tarmac to test Spacebar transitions, Launch Control
+                                burnouts, and clean 300+ point drift banking.
+                            </p>
+                        </div>
+                        <a
+                            href="/play?lat=52.0786&amp;lng=-1.0169&amp;zoom=16.5&amp;place=Silverstone"
+                            class="btn btn-primary btn-sm"
+                        >
+                            Spawn at Silverstone
+                        </a>
+                    </div>
+
+                    <h2 id="faq">7. Frequently Asked Questions</h2>
+                    <div class="ed-faq">
+                        <details class="ed-faq-item">
+                            <summary>Why did my drift shatter instead of banking points?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    Your multiplied drift must reach at least <strong>300 points</strong>
+                                    (<code>DRIFT_BANK_MIN_POINTS</code>) when the 1.5-second grace timer expires. Slides
+                                    under 300 points shatter automatically, and hitting a 3D building wipes unbanked
+                                    points on impact.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="ed-faq-item">
+                            <summary>How long does it take to reach the x10 drift multiplier?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    Reaching x10 takes 900 seconds (15 minutes) of active drift duration. Straight
+                                    driving drains duration at 0.75 seconds per second, so linking fast corners on
+                                    Silverstone or Nürburgring is the quickest route.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="ed-faq-item">
+                            <summary>Does disabling Tire Smoke &amp; Skidmarks affect drift physics?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    No. Turning off <strong>Tire Smoke &amp; Skidmarks</strong> in
+                                    <code>Settings &gt; Driving</code> only removes visual tracks and smoke particles to
+                                    boost FPS on older GPUs. Grip and scoring remain identical.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="ed-faq-item">
+                            <summary>Can I bank drift scores in God Mode?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    No. God Mode disables drift scoring and skidmarks to keep drift leaderboards fair
+                                    for standard road vehicles (Sports Car, Heavy Truck, and City Bus).
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <h2>Related Guides</h2>
+                    <div class="ed-card-grid">
+                        <a href="/guides/vehicles-comparison" class="ed-card">
+                            <span class="ed-card-tag">VEHICLES</span>
+                            <span class="ed-card-title">Complete Vehicle Comparison</span>
+                            <span class="ed-card-desc"
+                                >Exact power, brake, maxSpeed, and turnRate stats for Car, Truck, Bus, and God
+                                Mode.</span
+                            >
+                            <span class="ed-card-meta">Technical Guide &bull; 5 min read</span>
+                        </a>
+                        <a href="/guides/stelvio-pass-transfagarasan" class="ed-card">
+                            <span class="ed-card-tag">MOUNTAIN PASSES</span>
+                            <span class="ed-card-title">Stelvio Pass &amp; Transfăgărășan</span>
+                            <span class="ed-card-desc"
+                                >Chain 48 numbered Alpine hairpins and Carpathian switchbacks for huge combos.</span
+                            >
+                            <span class="ed-card-meta">Route Guide &bull; 6 min read</span>
+                        </a>
+                        <a href="/guides/tokyo-shuto-belgrade" class="ed-card">
+                            <span class="ed-card-tag">NIGHT CRUISING</span>
+                            <span class="ed-card-title">Tokyo Shuto &amp; Belgrade Waterfront</span>
+                            <span class="ed-card-desc"
+                                >Midnight expressway slides, neon underglow, and searching your own street.</span
+                            >
+                            <span class="ed-card-meta">Route Guide &bull; 6 min read</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-main-grid">
+                <div class="footer-brand-col">
+                    <div class="header-left-wrap">
+                        <div class="header-left">
+                            <a href="/" class="logo" aria-label="GEO Ride Home">GEO <span>RIDE</span></a>
+                            <a
+                                href="https://milanwebportal.com"
+                                target="_blank"
+                                rel="noopener"
+                                class="author-link"
+                                aria-label="Created by Milan Web Portal"
+                                >BY MILANWEBPORTAL.COM</a
+                            >
+                        </div>
+                        <span class="nav-live-pill" aria-label="Simulator release version v1.2.10">
+                            <span class="live-indicator-dot" aria-hidden="true"></span>
+                            <span class="version-text-aligned">v1.2.10</span>
+                        </span>
+                    </div>
+                    <p class="footer-brand-desc">
+                        Next-generation 3D real-world driving simulator built on Mapbox GL JS &amp; Three.js WebGL 2.0.
+                        Spawn on any street on Earth and drive directly in your browser.
+                    </p>
+                    <div class="footer-cta-row">
+                        <a href="/play" class="btn btn-primary btn-sm">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                width="14"
+                                height="14"
+                                aria-hidden="true"
+                            >
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Play Free
+                        </a>
+                        <a href="/#pricing" class="btn btn-pro-outline btn-sm">Unlock Pro</a>
+                    </div>
+                </div>
+
+                <nav class="footer-nav-col" aria-label="Simulator navigation">
+                    <h3 class="footer-col-title">Simulator</h3>
+                    <ul class="footer-link-list">
+                        <li><a href="/play" class="footer-nav-link">Launch 3D Simulator</a></li>
+                        <li><a href="/guides" class="footer-nav-link">All Driving Guides</a></li>
+                        <li><a href="/about" class="footer-nav-link">About GEO Ride</a></li>
+                        <li><a href="/contact" class="footer-nav-link">Support &amp; Contact</a></li>
+                        <li><a href="/#pricing" class="footer-nav-link">Free vs Pro Plans</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav-col" aria-label="Top driving guides">
+                    <h3 class="footer-col-title">Top Guides</h3>
+                    <ul class="footer-link-list">
+                        <li>
+                            <a href="/guides/drift-physics" class="footer-nav-link" aria-current="page"
+                                >Drift Physics &amp; Combos</a
+                            >
+                        </li>
+                        <li>
+                            <a href="/guides/vehicles-comparison" class="footer-nav-link">Vehicles &amp; God Mode</a>
+                        </li>
+                        <li>
+                            <a href="/guides/monaco-grand-prix" class="footer-nav-link">Monaco GP Street Circuit</a>
+                        </li>
+                        <li>
+                            <a href="/guides/nurburgring-nordschleife" class="footer-nav-link"
+                                >Nürburgring Nordschleife</a
+                            >
+                        </li>
+                        <li>
+                            <a href="/guides/stelvio-pass-transfagarasan" class="footer-nav-link"
+                                >Stelvio &amp; Transfăgărășan</a
+                            >
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav-col" aria-label="Legal and technical documentation">
+                    <h3 class="footer-col-title">Legal &amp; Docs</h3>
+                    <ul class="footer-link-list">
+                        <li><a href="/privacy" class="footer-nav-link">Privacy Policy</a></li>
+                        <li><a href="/terms" class="footer-nav-link">Terms of Service</a></li>
+                        <li><a href="/refund" class="footer-nav-link">Cancellation Policy</a></li>
+                        <li><a href="/sitemap.xml" class="footer-nav-link">XML Sitemap</a></li>
+                        <li><a href="/llms.txt" class="footer-nav-link">AI Context (llms.txt)</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p class="footer-copyright">
+                    &copy; <span data-current-year>2026</span> GEO Ride.
+                    <a
+                        href="https://milanwebportal.com/izrada-web-sajtova"
+                        target="_blank"
+                        rel="noopener"
+                        class="footer-inline-link"
+                        >Web Development</a
+                    >
+                    &amp;
+                    <a
+                        href="https://milanwebportal.com/seo-optimizacija"
+                        target="_blank"
+                        rel="noopener"
+                        class="footer-inline-link"
+                        >SEO</a
+                    >
+                    by
+                    <a href="https://milanwebportal.com" target="_blank" rel="noopener" class="footer-inline-link"
+                        >Milan Web Portal</a
+                    >.
+                </p>
+                <div class="footer-tech-badges" aria-label="Engine Architecture">
+                    <span class="footer-tech-pill">Mapbox GL v3.3</span>
+                    <span class="footer-tech-pill">Three.js r147</span>
+                    <span class="footer-tech-pill">60 Hz WebGL 2.0</span>
+                </div>
+            </div>
+        </footer>
+
+        <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+            <svg class="btt-progress-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <circle class="btt-track-circle" cx="24" cy="24" r="20"></circle>
+                <circle class="btt-progress-circle" cx="24" cy="24" r="20"></circle>
+            </svg>
+            <svg
+                class="btt-arrow-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+                aria-hidden="true"
+            >
+                <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+        </button>
+
+        <script src="/js/back-to-top.js" defer></script>
+    </body>
+</html>

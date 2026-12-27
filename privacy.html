@@ -289,6 +289,27 @@
                 line-height: 1;
                 transform: translateY(-0.5px);
             }
+            .nav-menu {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .nav-menu a {
+                font-family: var(--font-hud);
+                font-size: 0.92rem;
+                font-weight: 700;
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                color: var(--text-dim);
+                text-decoration: none;
+                min-height: 44px;
+                min-width: 44px;
+                padding: 10px 14px;
+                border-radius: 10px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
             .nav-actions {
                 display: flex;
                 align-items: center;
@@ -328,6 +349,11 @@
                 background: rgba(196, 112, 240, 0.12);
                 color: #f3d4ff;
                 border-color: var(--pro-border);
+            }
+            @media (max-width: 960px) {
+                .nav-menu {
+                    display: none;
+                }
             }
             @media (max-width: 640px) {
                 .nav-actions .btn-pro-outline {
@@ -416,6 +442,13 @@
                     <span id="nav-live-text" class="version-text-aligned">v1.2.10</span>
                 </span>
             </div>
+
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <a href="/">Home</a>
+                <a href="/guides">Guides</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
 
             <div class="nav-actions">
                 <a href="/play" id="nav-play-btn" class="btn btn-primary btn-sm">
@@ -735,6 +768,7 @@
                     <h3 class="footer-col-title">Simulator</h3>
                     <ul class="footer-link-list">
                         <li><a href="/play" class="footer-nav-link">Launch 3D Simulator</a></li>
+                        <li><a href="/guides" class="footer-nav-link">Driving Guides &amp; Wiki</a></li>
                         <li><a href="/#gameplay" class="footer-nav-link">5 Map Perspectives</a></li>
                         <li><a href="/#fleet" class="footer-nav-link">3D Vehicle Garage</a></li>
                         <li><a href="/#controls" class="footer-nav-link">Controls &amp; Mobile PWA</a></li>
@@ -784,8 +818,10 @@
                 </nav>
 
                 <nav class="footer-nav-col" aria-label="Legal and technical documentation">
-                    <h3 class="footer-col-title">Legal &amp; Docs</h3>
+                    <h3 class="footer-col-title">Company &amp; Legal</h3>
                     <ul class="footer-link-list">
+                        <li><a href="/about" class="footer-nav-link">About GEO Ride</a></li>
+                        <li><a href="/contact" class="footer-nav-link">Contact &amp; Support</a></li>
                         <li><a href="/privacy" class="footer-nav-link" aria-current="page">Privacy Policy</a></li>
                         <li><a href="/terms" class="footer-nav-link">Terms of Service</a></li>
                         <li><a href="/refund" class="footer-nav-link">Cancellation Policy</a></li>
@@ -797,7 +833,7 @@
 
             <div class="footer-bottom-bar">
                 <p class="footer-copyright">
-                    &copy; 2026 GEO Ride.
+                    &copy; <span data-current-year>2026</span> GEO Ride.
                     <a
                         href="https://milanwebportal.com/izrada-web-sajtova"
                         target="_blank"

@@ -68,7 +68,18 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
+  for = "/editorial.css"
+  [headers.values]
+    Content-Type = "text/css; charset=utf-8"
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
   for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/guides/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
@@ -119,6 +130,68 @@
 [[redirects]]
   from = "/refund"
   to = "/refund.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/guides"
+  to = "/guides.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/guides/"
+  to = "/guides.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/guides/drift-physics"
+  to = "/guides/drift-physics.html"
+  status = 200
+
+[[redirects]]
+  from = "/guides/vehicles-comparison"
+  to = "/guides/vehicles-comparison.html"
+  status = 200
+
+[[redirects]]
+  from = "/guides/performance-settings"
+  to = "/guides/performance-settings.html"
+  status = 200
+
+[[redirects]]
+  from = "/guides/multiplayer-guide"
+  to = "/guides/multiplayer-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/guides/monaco-grand-prix"
+  to = "/guides/monaco-grand-prix.html"
+  status = 200
+
+[[redirects]]
+  from = "/guides/nurburgring-nordschleife"
+  to = "/guides/nurburgring-nordschleife.html"
+  status = 200
+
+[[redirects]]
+  from = "/guides/stelvio-pass-transfagarasan"
+  to = "/guides/stelvio-pass-transfagarasan.html"
+  status = 200
+
+[[redirects]]
+  from = "/guides/tokyo-shuto-belgrade"
+  to = "/guides/tokyo-shuto-belgrade.html"
   status = 200
 
 [[redirects]]

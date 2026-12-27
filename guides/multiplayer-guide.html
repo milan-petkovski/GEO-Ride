@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en" style="background-color: #020205; color: #ffffff">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="google-adsense-account" content="ca-pub-4443858795236033" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-RK7YHSC0NN"></script>
+        <script src="/js/gtag-init.js" defer></script>
+
+        <title>GEO Ride Multiplayer &amp; Pilot Hub Guide: Rooms, XP &amp; Cloud Sync | GEO Ride</title>
+        <meta
+            name="description"
+            content="Complete guide to GEO Ride live multiplayer lobbies (5-player free vs 10-player Pro rooms), Pilot-XXXX callsigns, Level 5/10/25 XP unlocks, global leaderboards, Pilot Cards, and Email + PIN Cloud Sync."
+        />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://playgeoride.com/guides/multiplayer-guide" />
+
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="GEO Ride" />
+        <meta property="og:url" content="https://playgeoride.com/guides/multiplayer-guide" />
+        <meta property="og:title" content="GEO Ride Multiplayer &amp; Pilot Hub Guide: Rooms, XP &amp; Cloud Sync" />
+        <meta
+            property="og:description"
+            content="Play live WebSockets/MQTT multiplayer with zero account required, level up through the Pilot Hub Career roadmap, and sync your career across devices."
+        />
+        <meta property="og:image" content="https://playgeoride.com/images/og.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="GEO Ride 3D Driving Simulator Multiplayer and Pilot Hub Guide" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="GEO Ride Multiplayer &amp; Pilot Hub Guide: Rooms, XP &amp; Cloud Sync" />
+        <meta
+            name="twitter:description"
+            content="Master GEO Ride public and private multiplayer rooms, Level 5/10/25 feature unlocks, daily challenges, and cross-device Cloud Sync."
+        />
+        <meta name="twitter:image" content="https://playgeoride.com/images/og.jpg" />
+
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="preload" href="/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/outfit-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <script src="/js/cookie-consent.js" defer></script>
+        <link rel="stylesheet" href="/editorial.css" />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "TechArticle",
+                        "@id": "https://playgeoride.com/guides/multiplayer-guide#article",
+                        "headline": "GEO Ride Multiplayer & Pilot Hub Guide: Lobbies, Career XP Roadmap & Cloud Sync",
+                        "description": "Full breakdown of GEO Ride's live WebSockets/MQTT multiplayer architecture, 5-player free vs 10-player Pro rooms, Pilot-XXXX callsigns, Level 5/10/25/50/75/100 XP unlocks, global leaderboards, shareable Pilot Cards, and Email + PIN Cloud Sync.",
+                        "inLanguage": "en",
+                        "datePublished": "2026-12-27",
+                        "dateModified": "2026-12-27",
+                        "proficiencyLevel": "All Players",
+                        "image": "https://playgeoride.com/images/og.jpg",
+                        "mainEntityOfPage": {
+                            "@type": "WebPage",
+                            "@id": "https://playgeoride.com/guides/multiplayer-guide"
+                        },
+                        "author": {
+                            "@type": "Person",
+                            "name": "Milan Petkovski",
+                            "url": "https://milanwebportal.com/"
+                        },
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "Milan Web Portal",
+                            "url": "https://milanwebportal.com/",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://playgeoride.com/favicon-512.png"
+                            }
+                        }
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "@id": "https://playgeoride.com/guides/multiplayer-guide#breadcrumb",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Home",
+                                "item": "https://playgeoride.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Guides",
+                                "item": "https://playgeoride.com/guides"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "name": "Multiplayer & Pilot Hub",
+                                "item": "https://playgeoride.com/guides/multiplayer-guide"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "HowTo",
+                        "@id": "https://playgeoride.com/guides/multiplayer-guide#howto",
+                        "name": "How to Join a Private Multiplayer Room with Friends in GEO Ride",
+                        "description": "Connect with friends in a shared real-world driving lobby with zero account registration.",
+                        "step": [
+                            {
+                                "@type": "HowToStep",
+                                "name": "Open Settings > Multiplayer",
+                                "text": "Launch /play, open Settings, and select the Multiplayer tab."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "name": "Set your Pilot Callsign",
+                                "text": "Keep your auto-generated Pilot-XXXX callsign or enter a unique custom nickname (2 to 16 characters)."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "name": "Enter a shared Room Code",
+                                "text": "Leave the room code blank for the 5-player public global lobby, or type any shared alphanumeric room code and click JOIN."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "name": "Meet at the same real-world spot",
+                                "text": "Have everyone teleport to the same curated destination (such as Monaco or Belgrade Waterfront) or search the same street address to cruise together in real time."
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "@id": "https://playgeoride.com/guides/multiplayer-guide#faq",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Do I need an account to play GEO Ride multiplayer?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. GEO Ride multiplayer requires zero signup. Every visitor automatically receives a unique Pilot-XXXX callsign and can join the public global lobby or a custom room code immediately."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How many players fit in a GEO Ride multiplayer room?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Free public and custom lobbies support up to 5 concurrent players. GEO Ride Pro raises room capacity up to 10 concurrent players for larger private convoy cruises."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What do Levels 5, 10, and 25 unlock in GEO Ride?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Level 5 (Street Driver) unlocks built-in Web Radio stations, Level 10 (Drifter) unlocks Live City Discovery Radar banners, and Level 25 (Terrain Scout) unlocks 3D Satellite Terrain Elevation. GEO Ride Pro unlocks all three immediately from Level 1."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How does cross-device Cloud Sync work in GEO Ride?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Open the Pilot Hub (press L), enter your email address plus a 4+ character PIN or password, and click Sync Account. GEO Ride merges your highest XP, career stats, unlocked achievements, visited locations, and settings across desktop and mobile without ever overwriting progress downward."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+    </head>
+    <body>
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+
+        <header id="nav-header">
+            <div class="header-left-wrap">
+                <div class="header-left">
+                    <a href="/" class="logo" aria-label="GEO Ride Home">GEO <span>RIDE</span></a>
+                    <a href="https://milanwebportal.com" target="_blank" rel="noopener" class="author-link"
+                        >BY MILANWEBPORTAL.COM</a
+                    >
+                </div>
+                <span id="nav-live-pill" class="nav-live-pill" title="Current Release Version v1.2.10">
+                    <span class="live-indicator-dot" aria-hidden="true"></span>
+                    <span id="nav-live-text" class="version-text-aligned">v1.2.10</span>
+                </span>
+            </div>
+
+            <nav class="nav-menu" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/guides" aria-current="page">Guides</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/play" id="nav-play-btn" class="btn btn-primary btn-sm">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        width="14"
+                        height="14"
+                        aria-hidden="true"
+                    >
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Play Free
+                </a>
+                <a href="/#pricing" class="btn btn-pro-outline btn-sm">Go Pro</a>
+            </div>
+        </header>
+
+        <main id="main-content" class="ed-main">
+            <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/guides">Guides</a></li>
+                    <li><span aria-current="page">Multiplayer &amp; Pilot Hub</span></li>
+                </ol>
+            </nav>
+
+            <section class="ed-hero">
+                <span class="ed-eyebrow">LIVE SYNC &amp; CAREER PROGRESSION &bull; v1.2.10</span>
+                <h1 class="ed-title">GEO Ride Multiplayer &amp; Pilot Hub Career Guide</h1>
+                <p class="ed-subtitle">
+                    Join live WebSockets and MQTT driving lobbies with zero signup, unlock Level 5 Web Radio, Level 10
+                    City Radar, and Level 25 3D Terrain, climb global leaderboards, and link Email + PIN Cloud Sync.
+                </p>
+                <div class="ed-meta">
+                    <span>Author: Milan Petkovski</span>
+                    <span>Updated: December 27, 2026</span>
+                    <span>Read time: 5 min</span>
+                </div>
+                <div class="ed-hero-actions">
+                    <a href="/play?mp=1" class="btn btn-primary btn-sm">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            width="14"
+                            height="14"
+                            aria-hidden="true"
+                        >
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        Jump Into Multiplayer
+                    </a>
+                    <a href="/guides/performance-settings" class="btn btn-pro-outline btn-sm">60 FPS &amp; Controls</a>
+                </div>
+            </section>
+
+            <div class="ed-layout">
+                <aside class="ed-toc" aria-label="Table of contents">
+                    <div class="ed-toc-title">On This Page</div>
+                    <ol class="ed-toc-list">
+                        <li><a href="#public-vs-private">Public vs Pro Rooms</a></li>
+                        <li><a href="#live-sync-tech">WebSockets &amp; MQTT Sync</a></li>
+                        <li><a href="#callsigns">Pilot-XXXX Callsigns</a></li>
+                        <li><a href="#career-roadmap">Pilot Hub XP Roadmap</a></li>
+                        <li><a href="#challenges-leaderboards">Challenges &amp; Leaderboards</a></li>
+                        <li><a href="#cloud-sync">Email + PIN Cloud Sync</a></li>
+                        <li><a href="#faq">Multiplayer FAQ</a></li>
+                    </ol>
+                </aside>
+
+                <article class="ed-article">
+                    <p>
+                        GEO Ride multiplayer runs straight in your browser with zero account required. Open
+                        <code>Settings &gt; Multiplayer</code> (or visit <a href="/play?mp=1"><code>/play?mp=1</code></a
+                        >) to enter the free <strong>5-player public global lobby</strong> or share a custom room code
+                        (expanded up to <strong>10 players</strong> with GEO Ride Pro). Press <kbd>L</kbd> anytime to
+                        open the <strong>Pilot Hub</strong> for XP milestones, challenges, streaks, global ranks,
+                        shareable Pilot Cards, and cross-device Cloud Sync.
+                    </p>
+
+                    <div class="ed-stat-grid">
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">5 / 10</span>
+                            <span class="ed-stat-label">Free vs Pro Room Cap</span>
+                        </div>
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">20 Hz</span>
+                            <span class="ed-stat-label">WebSocket Telemetry Rate</span>
+                        </div>
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">Lv 1 to 100</span>
+                            <span class="ed-stat-label">Pilot Career Levels</span>
+                        </div>
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">4 Boards</span>
+                            <span class="ed-stat-label">Global / EU / Country</span>
+                        </div>
+                    </div>
+
+                    <h2 id="public-vs-private">1. Public Global Lobby vs Pro Private Rooms</h2>
+                    <ul>
+                        <li>
+                            <strong>Free Public Lobby (Up to 5 Players):</strong> Leave the Room Code blank and press
+                            <strong>JOIN</strong>, or click <strong>QUICK JOIN GLOBAL LOBBY</strong> to connect
+                            immediately with active drivers.
+                        </li>
+                        <li>
+                            <strong>Pro Private Rooms (Up to 10 Players):</strong> Enter any shared alphanumeric code
+                            (sanitized to <code>a-z0-9_-</code>, such as <code>monaco_run</code>) to host private
+                            convoys of up to 10 vehicles.
+                        </li>
+                        <li>
+                            <strong>High-FPS Multiplayer Mode:</strong> Joining a room automatically switches to clean
+                            2D map-aligned vehicle markers and disables building collisions so multi-car rendering stays
+                            fluid, while preserving player-to-player proximity collisions (5.0 m Car, 8.5 m Truck and
+                            Bus).
+                        </li>
+                    </ul>
+
+                    <h2 id="live-sync-tech">2. WebSockets &amp; MQTT Live Sync Architecture</h2>
+                    <p>
+                        GEO Ride's networking layer (<code>js/multiplayer.js</code> and <code>js/mp-client.js</code>)
+                        uses dual transports for zero-stall reliability:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Binary WebSockets (<code>wss://</code>):</strong> Sends compact 20 Hz (50 ms) state
+                            packets (coordinates, bearing, velocity, steering, drift/brake/flash/teleport flags). An
+                            NTP-style <code>ClockSync</code> displays live RTT ping in ms, while remote cars glide
+                            through a 100 ms Catmull-Rom Hermite interpolation buffer (capped 250 ms dead reckoning)
+                            with instant snap on teleports over 50 meters.
+                        </li>
+                        <li>
+                            <strong>Encrypted HiveMQ MQTT Fallback:</strong> Automatically takes over on
+                            <code>broker.hivemq.com:8884</code> over SSL if the WebSocket server is unreachable, using
+                            100 ms delta broadcasts, 20 msg/sec rate limits, strict payload sanitization, and 30-second
+                            inactive cleanup.
+                        </li>
+                    </ul>
+
+                    <h2 id="callsigns">3. Custom Callsigns (Pilot-XXXX)</h2>
+                    <p>
+                        Every visitor starts with a deterministic <code>Pilot-XXXX</code> callsign generated from their
+                        local UUID. You can claim a custom unique callsign (2 to 16 characters) in the Pilot Hub
+                        (<kbd>L</kbd>) or <code>Settings &gt; Multiplayer</code>, protected by Supabase uniqueness
+                        checks (<code>georide_claim_username</code>).
+                    </p>
+
+                    <h2 id="career-roadmap">4. Pilot Hub Career XP Roadmap (Levels 1 to 100)</h2>
+                    <p>
+                        Levels scale from 1 to 100 via <code>250*(L-1) + 150*(L-1)^2</code> XP. Earn XP from drift banks
+                        (4 to 30 base XP), active driving (5 XP/min), new spots (12 XP first visit, 3 XP daily), Photo
+                        Mode snaps (6 XP), challenges, and 80+ Free and Pro achievements.
+                    </p>
+
+                    <div class="ed-table-wrap" tabindex="0">
+                        <table class="ed-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Level</th>
+                                    <th scope="col">Pilot Title</th>
+                                    <th scope="col">Feature or Prestige Unlock</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Level 5</th>
+                                    <td>Street Driver</td>
+                                    <td>
+                                        <strong>Web Radio Stations:</strong> Synthwave FM, Chill Lo-Fi, and Tokyo Phonk
+                                        (<kbd>M</kbd>).
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Level 10</th>
+                                    <td>Drifter</td>
+                                    <td>
+                                        <strong>City Discovery Radar:</strong> Live global city detection and arrival
+                                        banners.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Level 25</th>
+                                    <td>Terrain Scout</td>
+                                    <td><strong>3D Satellite Terrain:</strong> True mountain elevation topography.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Level 50 / 75 / 100</th>
+                                    <td>Grand Master / Supreme Pilot / GEO Immortal</td>
+                                    <td>Elite leaderboard titles, golden prestige ranks, and legend milestones.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="ed-callout is-pro">
+                        <strong>GEO Ride Pro Advantage:</strong> Pro skips the level grind to unlock Web Radio, City
+                        Discovery Radar, and 3D Terrain from Level 1, grants a <strong>1.5x XP Boost</strong> (up to
+                        <strong>1.95x</strong> with a 10-day streak), adds a weekly <strong>Streak Freeze</strong>, and
+                        opens Top 100 leaderboards.
+                    </div>
+
+                    <h2 id="challenges-leaderboards">5. Challenges, Streaks, Leaderboards &amp; Pilot Cards</h2>
+                    <ul>
+                        <li>
+                            <strong>Daily &amp; Weekly Challenges:</strong> Three standard tiers plus one Pro bonus
+                            seeded across 16 metrics (drift points, single combo, banks, km, top speed, spots, play
+                            minutes, photos, x3+ drifts, &gt;120 km/h distance, clean distance, Truck km, Bus km, night,
+                            rain, and radio time). Daily awards <strong>40 / 90 / 160 XP</strong> (+300 VIP); Weekly
+                            awards <strong>250 / 500 / 900 XP</strong> (+1,500 VIP).
+                        </li>
+                        <li>
+                            <strong>Daily Streaks:</strong> Clearing one daily challenge adds
+                            <strong>+3 percent XP per day</strong> up to 10 days (+30 percent max).
+                        </li>
+                        <li>
+                            <strong>4 Global Leaderboards:</strong> <strong>Today</strong>, <strong>This Week</strong>,
+                            <strong>Best Drift</strong>, and <strong>Top Speed</strong> (250 km/h road / 1,000 km/h God
+                            Mode), filterable by Global, Europe, or My Country (Top 10 Free, Top 100 Pro).
+                        </li>
+                        <li>
+                            <strong>Shareable PNG Pilot Card:</strong> Export a downloadable PNG summary card directly
+                            from the Pilot Hub showing callsign, level, title, streak, drift total, top speed, and
+                            distance.
+                        </li>
+                    </ul>
+
+                    <h2 id="cloud-sync">6. Cross-Device Cloud Sync (Email + PIN)</h2>
+                    <p>
+                        Open the Pilot Hub (<kbd>L</kbd>), enter your email address plus a 4+ character PIN/password,
+                        and click <strong>Sync Account</strong>. Entering the same credentials on another PC, laptop, or
+                        phone runs a non-destructive <strong>smart merge</strong> (<code>mergeCloudPayload</code>) that
+                        preserves your highest XP, career stats, visited spots, achievements, settings, and Pro status
+                        without ever overwriting progress downward.
+                    </p>
+
+                    <div class="ed-spawn-box">
+                        <div>
+                            <h3>Start Your Pilot Career &amp; Join Live Lobbies</h3>
+                            <p>
+                                Launch directly into GEO Ride multiplayer with zero signup, or press L in-game to claim
+                                your callsign and activate Cloud Sync.
+                            </p>
+                        </div>
+                        <a href="/play?mp=1" class="btn btn-primary btn-sm">Open Multiplayer Lobby</a>
+                    </div>
+
+                    <h2 id="faq">7. Frequently Asked Questions</h2>
+                    <div class="ed-faq">
+                        <details class="ed-faq-item">
+                            <summary>Why do 3D buildings turn off in multiplayer rooms?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    Multiplayer automatically switches to lightweight 2D markers and disables building
+                                    collisions so multi-player telemetry stays silky-smooth on both desktops and phones.
+                                    Leaving the room lets you re-enable full 3D mode immediately.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="ed-faq-item">
+                            <summary>Why can't I see my friend in the same room?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    Verify both players entered the exact same Room Code and teleported to the same
+                                    real-world spot (such as Monaco or Belgrade Waterfront under
+                                    <code>Settings &gt; Places</code>). On a 1:1 scale Earth, drivers in separate cities
+                                    remain geographically apart.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="ed-faq-item">
+                            <summary>Will Cloud Sync overwrite higher progress on a new device?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    No. Cloud Sync always takes maximum values across XP, drift totals, distance,
+                                    streaks, unlocked achievements, and visited spots, so signing in on a new phone
+                                    pulls your career safely.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="ed-faq-item">
+                            <summary>Can I sync my Pro pass across desktop and mobile?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    Yes. Linking Cloud Sync with your Ko-fi Pro email brings your Pro status to your
+                                    other personal devices, while GEO Ride's single active session protection ensures
+                                    one live tab runs Pro at a time.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <h2>Related Guides</h2>
+                    <div class="ed-card-grid">
+                        <a href="/guides/vehicles-comparison" class="ed-card">
+                            <span class="ed-card-tag">VEHICLES</span>
+                            <span class="ed-card-title">Complete Vehicle Comparison</span>
+                            <span class="ed-card-desc"
+                                >Compare Sports Car, Heavy Truck, City Bus, and 1,000+ km/h God Mode physics
+                                stats.</span
+                            >
+                            <span class="ed-card-meta">Technical Guide &bull; 5 min read</span>
+                        </a>
+                        <a href="/guides/performance-settings" class="ed-card">
+                            <span class="ed-card-tag">OPTIMIZATION</span>
+                            <span class="ed-card-title">60 FPS Performance &amp; Controls</span>
+                            <span class="ed-card-desc"
+                                >Tune Ultra/Balanced/Eco tiers, install the PWA, and map gamepads or tilt
+                                steering.</span
+                            >
+                            <span class="ed-card-meta">Technical Guide &bull; 5 min read</span>
+                        </a>
+                        <a href="/guides/monaco-grand-prix" class="ed-card">
+                            <span class="ed-card-tag">STREET CIRCUIT</span>
+                            <span class="ed-card-title">Monaco Grand Prix Mastery</span>
+                            <span class="ed-card-desc"
+                                >Run a 5-player or 10-player convoy around Monte Carlo's 19 famous turns.</span
+                            >
+                            <span class="ed-card-meta">Route Guide &bull; 6 min read</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-main-grid">
+                <div class="footer-brand-col">
+                    <div class="header-left-wrap">
+                        <div class="header-left">
+                            <a href="/" class="logo" aria-label="GEO Ride Home">GEO <span>RIDE</span></a>
+                            <a
+                                href="https://milanwebportal.com"
+                                target="_blank"
+                                rel="noopener"
+                                class="author-link"
+                                aria-label="Created by Milan Web Portal"
+                                >BY MILANWEBPORTAL.COM</a
+                            >
+                        </div>
+                        <span class="nav-live-pill" aria-label="Simulator release version v1.2.10">
+                            <span class="live-indicator-dot" aria-hidden="true"></span>
+                            <span class="version-text-aligned">v1.2.10</span>
+                        </span>
+                    </div>
+                    <p class="footer-brand-desc">
+                        Next-generation 3D real-world driving simulator built on Mapbox GL JS &amp; Three.js WebGL 2.0.
+                        Spawn on any street on Earth and drive directly in your browser.
+                    </p>
+                    <div class="footer-cta-row">
+                        <a href="/play" class="btn btn-primary btn-sm">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                width="14"
+                                height="14"
+                                aria-hidden="true"
+                            >
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Play Free
+                        </a>
+                        <a href="/#pricing" class="btn btn-pro-outline btn-sm">Unlock Pro</a>
+                    </div>
+                </div>
+
+                <nav class="footer-nav-col" aria-label="Simulator navigation">
+                    <h3 class="footer-col-title">Simulator</h3>
+                    <ul class="footer-link-list">
+                        <li><a href="/play" class="footer-nav-link">Launch 3D Simulator</a></li>
+                        <li><a href="/guides" class="footer-nav-link">All Driving Guides</a></li>
+                        <li><a href="/about" class="footer-nav-link">About GEO Ride</a></li>
+                        <li><a href="/contact" class="footer-nav-link">Support &amp; Contact</a></li>
+                        <li><a href="/#pricing" class="footer-nav-link">Free vs Pro Plans</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav-col" aria-label="Top driving guides">
+                    <h3 class="footer-col-title">Top Guides</h3>
+                    <ul class="footer-link-list">
+                        <li><a href="/guides/drift-physics" class="footer-nav-link">Drift Physics &amp; Combos</a></li>
+                        <li>
+                            <a href="/guides/vehicles-comparison" class="footer-nav-link">Vehicles &amp; God Mode</a>
+                        </li>
+                        <li>
+                            <a href="/guides/performance-settings" class="footer-nav-link">60 FPS &amp; Controls</a>
+                        </li>
+                        <li>
+                            <a href="/guides/multiplayer-guide" class="footer-nav-link" aria-current="page"
+                                >Multiplayer &amp; Pilot Hub</a
+                            >
+                        </li>
+                        <li>
+                            <a href="/guides/tokyo-shuto-belgrade" class="footer-nav-link"
+                                >Tokyo Shuto &amp; Belgrade</a
+                            >
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav-col" aria-label="Legal and technical documentation">
+                    <h3 class="footer-col-title">Legal &amp; Docs</h3>
+                    <ul class="footer-link-list">
+                        <li><a href="/privacy" class="footer-nav-link">Privacy Policy</a></li>
+                        <li><a href="/terms" class="footer-nav-link">Terms of Service</a></li>
+                        <li><a href="/refund" class="footer-nav-link">Cancellation Policy</a></li>
+                        <li><a href="/sitemap.xml" class="footer-nav-link">XML Sitemap</a></li>
+                        <li><a href="/llms.txt" class="footer-nav-link">AI Context (llms.txt)</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p class="footer-copyright">
+                    &copy; <span data-current-year>2026</span> GEO Ride.
+                    <a
+                        href="https://milanwebportal.com/izrada-web-sajtova"
+                        target="_blank"
+                        rel="noopener"
+                        class="footer-inline-link"
+                        >Web Development</a
+                    >
+                    &amp;
+                    <a
+                        href="https://milanwebportal.com/seo-optimizacija"
+                        target="_blank"
+                        rel="noopener"
+                        class="footer-inline-link"
+                        >SEO</a
+                    >
+                    by
+                    <a href="https://milanwebportal.com" target="_blank" rel="noopener" class="footer-inline-link"
+                        >Milan Web Portal</a
+                    >.
+                </p>
+                <div class="footer-tech-badges" aria-label="Engine Architecture">
+                    <span class="footer-tech-pill">Mapbox GL v3.3</span>
+                    <span class="footer-tech-pill">Three.js r147</span>
+                    <span class="footer-tech-pill">60 Hz WebGL 2.0</span>
+                </div>
+            </div>
+        </footer>
+
+        <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+            <svg class="btt-progress-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <circle class="btt-track-circle" cx="24" cy="24" r="20"></circle>
+                <circle class="btt-progress-circle" cx="24" cy="24" r="20"></circle>
+            </svg>
+            <svg
+                class="btt-arrow-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+                aria-hidden="true"
+            >
+                <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+        </button>
+
+        <script src="/js/back-to-top.js" defer></script>
+    </body>
+</html>

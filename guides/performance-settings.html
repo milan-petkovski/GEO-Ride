@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en" style="background-color: #020205; color: #ffffff">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="google-adsense-account" content="ca-pub-4443858795236033" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-RK7YHSC0NN"></script>
+        <script src="/js/gtag-init.js" defer></script>
+
+        <title>GEO Ride Performance, Graphics &amp; Controls Guide (60 FPS) | GEO Ride</title>
+        <meta
+            name="description"
+            content="Get locked 60 FPS in GEO Ride on integrated GPUs, Chromebooks, iOS Safari, and Android. Learn Ultra/Balanced/Eco scaling, the 4 map styles, PWA install, tilt steering, and gamepad mapping."
+        />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://playgeoride.com/guides/performance-settings" />
+
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="GEO Ride" />
+        <meta property="og:url" content="https://playgeoride.com/guides/performance-settings" />
+        <meta property="og:title" content="GEO Ride Performance, Graphics &amp; Controls Guide (60 FPS)" />
+        <meta
+            property="og:description"
+            content="How detectPerformanceProfile classifies Ultra, Balanced, and Eco tiers, how to tune map styles and 3D buildings, PWA installation, and touch, tilt, and controller setups."
+        />
+        <meta property="og:image" content="https://playgeoride.com/images/og.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="GEO Ride 3D Driving Simulator Performance and Controls Guide" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="GEO Ride Performance, Graphics &amp; Controls Guide (60 FPS)" />
+        <meta
+            name="twitter:description"
+            content="Hit smooth 60 FPS on any laptop, Chromebook, iPhone, or Android device with GEO Ride's WebGL scaling tiers and controller presets."
+        />
+        <meta name="twitter:image" content="https://playgeoride.com/images/og.jpg" />
+
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="preload" href="/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/outfit-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <script src="/js/cookie-consent.js" defer></script>
+        <link rel="stylesheet" href="/editorial.css" />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "TechArticle",
+                        "@id": "https://playgeoride.com/guides/performance-settings#article",
+                        "headline": "GEO Ride Performance, Graphics Tiers & Controls Setup Guide (60 FPS)",
+                        "description": "Complete hardware optimization guide for GEO Ride covering detectPerformanceProfile, Ultra/Balanced/Eco WebGL scaling, the 4 Mapbox styles, 3D buildings and terrain cost, PWA installation, gyroscope tilt steering, and USB/Bluetooth gamepads.",
+                        "inLanguage": "en",
+                        "datePublished": "2026-12-27",
+                        "dateModified": "2026-12-27",
+                        "proficiencyLevel": "All Players",
+                        "image": "https://playgeoride.com/images/og.jpg",
+                        "mainEntityOfPage": {
+                            "@type": "WebPage",
+                            "@id": "https://playgeoride.com/guides/performance-settings"
+                        },
+                        "author": {
+                            "@type": "Person",
+                            "name": "Milan Petkovski",
+                            "url": "https://milanwebportal.com/"
+                        },
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "Milan Web Portal",
+                            "url": "https://milanwebportal.com/",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://playgeoride.com/favicon-512.png"
+                            }
+                        }
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "@id": "https://playgeoride.com/guides/performance-settings#breadcrumb",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Home",
+                                "item": "https://playgeoride.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Guides",
+                                "item": "https://playgeoride.com/guides"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "name": "Performance & Settings",
+                                "item": "https://playgeoride.com/guides/performance-settings"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "HowTo",
+                        "@id": "https://playgeoride.com/guides/performance-settings#howto",
+                        "name": "How to Optimize GEO Ride for 60 FPS on Integrated GPUs or Chromebooks",
+                        "description": "Four quick settings changes to maximize frame rate and battery life on low-power laptops and phones.",
+                        "step": [
+                            {
+                                "@type": "HowToStep",
+                                "name": "Turn on the built-in FPS Counter",
+                                "text": "Open Settings > Map & 3D and set FPS Counter to ON so you can measure frame-rate changes in real time."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "name": "Switch Graphics Quality to Balanced or Eco",
+                                "text": "Select Balanced (1.0x pixel ratio, 60 max particles) or Eco (0.75x pixel ratio, 15 max particles) under Settings > Map & 3D > Graphics Quality."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "name": "Pick Streets or Satellite map style",
+                                "text": "Switch from WOW 3D to Streets or Satellite to drop heavy lighting shaders and extruded building geometry."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "name": "Disable Tire Smoke and 3D Terrain",
+                                "text": "Toggle Tire Smoke & Skidmarks OFF in Settings > Driving and keep 3D Terrain Elevation OFF on integrated GPUs."
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "@id": "https://playgeoride.com/guides/performance-settings#faq",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How does GEO Ride automatically detect my device performance tier?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "On startup, detectPerformanceProfile() checks navigator.deviceMemory, navigator.hardwareConcurrency, network Save-Data or 2G/3G status, viewport dimensions, and the WebGL UNMASKED_RENDERER_WEBGL string to classify your hardware into Low (Eco), Mid (Balanced), or Elite (Ultra) defaults."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does GEO Ride support Xbox and PlayStation controllers?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. GEO Ride polls any standard USB or Bluetooth gamepad through the browser Gamepad API: Left Stick or D-Pad steers, RT or A accelerates, LT, B, or X brakes and reverses, RB or Y drifts, and Select or Start resets your vehicle."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Why is GEO Ride running at 30 FPS on my iPhone in Safari?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "iOS Low Power Mode caps Safari's requestAnimationFrame rate to 30 Hz. Disable Low Power Mode, install GEO Ride to your Home Screen as a standalone PWA, and select Balanced or Eco graphics quality for smooth 60 FPS driving."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which map style gives the highest frame rate in GEO Ride?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Streets (with 3D Buildings set to OFF) and Satellite deliver the highest frame rates because they bypass WOW 3D's dynamic light shaders and eliminate extruded building collision queries."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+    </head>
+    <body>
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+
+        <header id="nav-header">
+            <div class="header-left-wrap">
+                <div class="header-left">
+                    <a href="/" class="logo" aria-label="GEO Ride Home">GEO <span>RIDE</span></a>
+                    <a href="https://milanwebportal.com" target="_blank" rel="noopener" class="author-link"
+                        >BY MILANWEBPORTAL.COM</a
+                    >
+                </div>
+                <span id="nav-live-pill" class="nav-live-pill" title="Current Release Version v1.2.10">
+                    <span class="live-indicator-dot" aria-hidden="true"></span>
+                    <span id="nav-live-text" class="version-text-aligned">v1.2.10</span>
+                </span>
+            </div>
+
+            <nav class="nav-menu" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/guides" aria-current="page">Guides</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/play" id="nav-play-btn" class="btn btn-primary btn-sm">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        width="14"
+                        height="14"
+                        aria-hidden="true"
+                    >
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Play Free
+                </a>
+                <a href="/#pricing" class="btn btn-pro-outline btn-sm">Go Pro</a>
+            </div>
+        </header>
+
+        <main id="main-content" class="ed-main">
+            <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/guides">Guides</a></li>
+                    <li><span aria-current="page">Performance &amp; Settings</span></li>
+                </ol>
+            </nav>
+
+            <section class="ed-hero">
+                <span class="ed-eyebrow">HARDWARE TUNING &amp; INPUTS &bull; v1.2.10</span>
+                <h1 class="ed-title">GEO Ride Performance, Graphics Tiers &amp; Controls Guide</h1>
+                <p class="ed-subtitle">
+                    Learn how <code>detectPerformanceProfile()</code> classifies Ultra, Balanced, and Eco hardware, how
+                    to lock 60 FPS on Chromebooks, iOS Safari, and Android, and how to set up PWA install, touch pedals,
+                    gyroscope tilt, and gamepads.
+                </p>
+                <div class="ed-meta">
+                    <span>Author: Milan Petkovski</span>
+                    <span>Updated: December 27, 2026</span>
+                    <span>Read time: 5 min</span>
+                </div>
+                <div class="ed-hero-actions">
+                    <a href="/play" class="btn btn-primary btn-sm">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            width="14"
+                            height="14"
+                            aria-hidden="true"
+                        >
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Open Simulator Settings
+                    </a>
+                    <a href="/guides/multiplayer-guide" class="btn btn-pro-outline btn-sm"
+                        >Multiplayer &amp; Pilot Hub</a
+                    >
+                </div>
+            </section>
+
+            <div class="ed-layout">
+                <aside class="ed-toc" aria-label="Table of contents">
+                    <div class="ed-toc-title">On This Page</div>
+                    <ol class="ed-toc-list">
+                        <li><a href="#hardware-profiler">Hardware Profiler Tiers</a></li>
+                        <li><a href="#map-styles">4 Map Styles &amp; 3D Cost</a></li>
+                        <li><a href="#device-tuning">60 FPS by Platform</a></li>
+                        <li><a href="#pwa-install">PWA Home-Screen Install</a></li>
+                        <li><a href="#controls-matrix">Touch, Tilt &amp; Gamepads</a></li>
+                        <li><a href="#faq">Performance FAQ</a></li>
+                    </ol>
+                </aside>
+
+                <article class="ed-article">
+                    <p>
+                        To hit locked 60 FPS on any device, pair GEO Ride's built-in
+                        <code>detectPerformanceProfile()</code> tiering with the right
+                        <strong>Graphics Quality</strong> (<code>Ultra</code>, <code>Balanced</code>, or
+                        <code>Eco</code>) and <strong>Map Style</strong>. Start by enabling
+                        <strong>FPS Counter</strong> in <code>Settings &gt; Map &amp; 3D</code> so every tweak displays
+                        immediate real-time frame-rate impact.
+                    </p>
+
+                    <div class="ed-stat-grid">
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">3 Tiers</span>
+                            <span class="ed-stat-label">Ultra / Balanced / Eco</span>
+                        </div>
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">0.75x to 2.0x</span>
+                            <span class="ed-stat-label">WebGL Pixel Scaling</span>
+                        </div>
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">4 Styles</span>
+                            <span class="ed-stat-label">WOW / Sat / Hybrid / Streets</span>
+                        </div>
+                        <div class="ed-stat-card">
+                            <span class="ed-stat-val">60 Hz</span>
+                            <span class="ed-stat-label">Target Simulation Loop</span>
+                        </div>
+                    </div>
+
+                    <h2 id="hardware-profiler">1. How detectPerformanceProfile() &amp; Quality Tiers Work</h2>
+                    <p>
+                        On startup, <code>js/config.js</code> inspects CPU cores (<code>hardwareConcurrency</code>), RAM
+                        (<code>deviceMemory</code>), Save-Data or 2G/3G links, viewport size, reduced motion, and the
+                        WebGL <code>UNMASKED_RENDERER_WEBGL</code> string. Integrated/mobile GPUs (Intel UHD/Iris, Mali,
+                        Adreno, SwiftShader), 4 GB RAM or less, 4 cores or fewer, or compact screens with 6 or fewer
+                        cores default to <strong>Low (Eco)</strong>. Dedicated-GPU machines with 12+ GB RAM and 8+ cores
+                        enter <strong>Elite (Ultra)</strong>; everything between enters <strong>Mid (Balanced)</strong>.
+                        You can also override Three.js quality manually in
+                        <code>Settings &gt; Map &amp; 3D &gt; Graphics Quality</code>.
+                    </p>
+
+                    <div class="ed-table-wrap" tabindex="0">
+                        <table class="ed-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Setting</th>
+                                    <th scope="col">Eco (Low)</th>
+                                    <th scope="col">Balanced (Mid)</th>
+                                    <th scope="col">Ultra (Elite)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Mapbox Init Pixel Ratio</th>
+                                    <td><code>1.0x</code></td>
+                                    <td>Up to <code>1.3x</code></td>
+                                    <td>Up to <code>2.0x</code></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Three.js Manual Ratio</th>
+                                    <td><code>0.75x</code></td>
+                                    <td><code>1.0x</code></td>
+                                    <td>Up to <code>2.0x</code></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Antialias / Tile Cache</th>
+                                    <td>Off / 50 tiles</td>
+                                    <td>On / 120 tiles</td>
+                                    <td>On / 120 tiles</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3D Wheel Detail</th>
+                                    <td>8 segments</td>
+                                    <td>12 segments</td>
+                                    <td>24 segments</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Skidmarks / Smoke Cap</th>
+                                    <td>200 / 15 particles</td>
+                                    <td>800 / 60 particles</td>
+                                    <td>2,000 / 120 particles</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="map-styles">2. Choosing Between the 4 Map Styles, 3D Buildings &amp; Terrain</h2>
+                    <div class="ed-table-wrap" tabindex="0">
+                        <table class="ed-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Map Style</th>
+                                    <th scope="col">GPU Cost</th>
+                                    <th scope="col">3D Buildings &amp; Best Role</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">WOW 3D (<code>standard</code>)</th>
+                                    <td>High</td>
+                                    <td>
+                                        5 lighting presets (Real Time, Day, Dawn, Dusk, Night) + 3D landmarks for
+                                        Mid/Elite GPUs.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Hybrid (<code>satellite-streets-v12</code>)</th>
+                                    <td>Medium-High</td>
+                                    <td>Real aerial photos + road labels + optional 3D Buildings toggle.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Satellite (<code>satellite-v9</code>)</th>
+                                    <td>Low-Medium</td>
+                                    <td>
+                                        Auto-disables 3D buildings and building collisions; top pick for open tracks.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Streets (<code>streets-v12</code>)</th>
+                                    <td>Lowest</td>
+                                    <td>
+                                        Crisp vector roads + optional 3D Buildings OFF for peak 60 FPS on Chromebooks.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        Extruded <strong>3D Buildings</strong> add draw calls and run Mapbox collision queries every
+                        second frame, while <strong>3D Terrain Elevation</strong> (Level 25 / Pro) streams DEM tiles and
+                        queries terrain height every tick. Keep Terrain for mountain passes like Stelvio and toggle
+                        <strong>Tire Smoke &amp; Skidmarks OFF</strong> on weak GPUs.
+                    </p>
+
+                    <h2 id="device-tuning">3. Platform Playbooks for Locked 60 FPS</h2>
+                    <ul>
+                        <li>
+                            <strong>Integrated GPUs &amp; Chromebooks:</strong> Confirm Chrome/Edge
+                            <strong>Graphics Acceleration</strong> is ON (prevents slow CPU SwiftShader fallback). Run
+                            <strong>Eco</strong> or <strong>Balanced</strong> + <strong>Streets</strong> (3D Buildings
+                            OFF) and disable Tire Smoke.
+                        </li>
+                        <li>
+                            <strong>iOS Safari (iPhone &amp; iPad):</strong> Turn OFF iOS
+                            <strong>Low Power Mode</strong> (which hard-caps Safari to 30 FPS), play in landscape, use
+                            <strong>Balanced</strong>, and launch from your Home Screen PWA so Safari toolbars never
+                            trigger viewport resize stutters.
+                        </li>
+                        <li>
+                            <strong>Android Phones &amp; Tablets:</strong> Flagships run <strong>Balanced</strong> +
+                            <strong>Hybrid</strong> smoothly; budget phones thrive on <strong>Eco</strong> +
+                            <strong>Streets</strong>. Switching <strong>3D Vehicles OFF</strong> drops Three.js render
+                            load to a crisp 2D vector marker for long battery sessions.
+                        </li>
+                    </ul>
+
+                    <h2 id="pwa-install">4. Installing GEO Ride as a Standalone PWA</h2>
+                    <p>
+                        GEO Ride ships with a full <code>manifest.webmanifest</code> and service worker shell.
+                        Installing gives you borderless fullscreen mode plus instant app shortcuts to
+                        <strong>Play</strong>, <strong>Multiplayer</strong>, and <strong>17 Famous Tracks</strong>: on
+                        Android tap <strong>Menu &gt; Install App</strong>, on iOS Safari tap
+                        <strong>Share &gt; Add to Home Screen</strong>, and on desktop Chrome/Edge click the install
+                        icon in the address bar.
+                    </p>
+
+                    <h2 id="controls-matrix">5. Touch Pedals, Gyroscope Tilt &amp; Gamepad Mapping</h2>
+                    <p>
+                        Touch pedals (<code>GAS</code>, <code>BRAKE</code>, <code>DRIFT</code>, <code>RESET</code>)
+                        activate automatically on viewports up to <code>1024px</code> wide with haptic vibration and
+                        one-finger camera orbit dragging. For <strong>Gyroscope Tilt Steering</strong>, open
+                        <code>Settings &gt; Controls</code>, select <strong>TILT STEER</strong>, and tap once to grant
+                        motion permission. Tilt reads <code>beta</code> (landscape) or <code>gamma</code> (portrait)
+                        across three deadzones: <strong>LOW</strong> (8 deg), <strong>NORMAL</strong> (5 deg), and
+                        <strong>HIGH</strong> (3 deg).
+                    </p>
+
+                    <div class="ed-table-wrap" tabindex="0">
+                        <table class="ed-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Action</th>
+                                    <th scope="col">Keyboard</th>
+                                    <th scope="col">Mobile Touch / Tilt</th>
+                                    <th scope="col">Xbox / PlayStation Pad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Accelerate</th>
+                                    <td><kbd>W</kbd> / <kbd>Up</kbd></td>
+                                    <td><strong>GAS</strong> pedal</td>
+                                    <td><code>RT/R2</code>, <code>A/Cross</code>, D-Pad Up</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Brake / Reverse</th>
+                                    <td><kbd>S</kbd> / <kbd>Down</kbd></td>
+                                    <td><strong>BRAKE</strong> pedal</td>
+                                    <td><code>LT/L2</code>, <code>B/X</code>, D-Pad Down</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Steer</th>
+                                    <td><kbd>A</kbd> / <kbd>D</kbd> / Arrows</td>
+                                    <td>Tilt device</td>
+                                    <td>Left Stick X (0.15 deadzone) / D-Pad</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Drift / Handbrake</th>
+                                    <td><kbd>Space</kbd></td>
+                                    <td><strong>DRIFT</strong> pedal</td>
+                                    <td><code>RB/R1</code> or <code>Y/Triangle</code></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Reset / Shortcuts</th>
+                                    <td><kbd>R</kbd>, <kbd>C</kbd>, <kbd>P</kbd>, <kbd>M</kbd>, <kbd>L</kbd></td>
+                                    <td><strong>RESET</strong> &amp; HUD</td>
+                                    <td><code>Select/Start</code> resets vehicle</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="ed-callout">
+                        <strong>Clean Screen Mode:</strong> Switch <strong>HUD Display Mode</strong> to
+                        <strong>HIDDEN UI</strong> in <code>Settings &gt; Map &amp; 3D</code> (or hit <kbd>P</kbd>
+                        for Photo Mode with 6 filters) for unobstructed cinematic cruising.
+                    </div>
+
+                    <div class="ed-spawn-box">
+                        <div>
+                            <h3>Benchmark Your FPS Live</h3>
+                            <p>
+                                Launch GEO Ride, enable the FPS Counter in Settings &gt; Map &amp; 3D, and lock in your
+                                ideal 60 FPS graphics and controller setup.
+                            </p>
+                        </div>
+                        <a href="/play" class="btn btn-primary btn-sm">Launch &amp; Tune Settings</a>
+                    </div>
+
+                    <h2 id="faq">6. Frequently Asked Questions</h2>
+                    <div class="ed-faq">
+                        <details class="ed-faq-item">
+                            <summary>How do I fix a "WEBGL UNAVAILABLE" startup message?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    Enable <strong>Graphics Acceleration</strong> (Hardware Acceleration) in browser
+                                    settings and restart Chrome, Edge, or Safari so WebGL 2.0 can initialize cleanly.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="ed-faq-item">
+                            <summary>Why is tilt steering not moving my car on iPhone?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    iOS Safari requires a tap gesture to unlock <code>DeviceOrientationEvent</code>. Tap
+                                    the screen after loading, accept the Motion prompt, and confirm
+                                    <code>Settings &gt; Controls &gt; Mobile Controls</code> is set to
+                                    <strong>TILT STEER</strong>.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="ed-faq-item">
+                            <summary>Do Xbox and PlayStation controllers need extra drivers?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    No. GEO Ride reads standard USB and Bluetooth controllers natively through the
+                                    browser Gamepad API. Pair your controller, press any button, and drive immediately.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="ed-faq-item">
+                            <summary>Do my graphics and control settings persist between sessions?</summary>
+                            <div class="ed-faq-body">
+                                <p>
+                                    Yes. Preferences save locally automatically and sync across devices whenever you
+                                    link Cloud Sync (Email + PIN) inside the Pilot Hub.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <h2>Related Guides</h2>
+                    <div class="ed-card-grid">
+                        <a href="/guides/drift-physics" class="ed-card">
+                            <span class="ed-card-tag">PHYSICS</span>
+                            <span class="ed-card-title">Drift Physics &amp; Combo Banking</span>
+                            <span class="ed-card-desc"
+                                >Master slip angles, Spacebar feathering, Launch Control, and x1 to x10 drift
+                                multipliers.</span
+                            >
+                            <span class="ed-card-meta">Technical Guide &bull; 5 min read</span>
+                        </a>
+                        <a href="/guides/multiplayer-guide" class="ed-card">
+                            <span class="ed-card-tag">MULTIPLAYER</span>
+                            <span class="ed-card-title">Multiplayer &amp; Pilot Hub Career</span>
+                            <span class="ed-card-desc"
+                                >Join global lobbies, unlock Levels 5, 10, and 25, and configure Cloud Sync.</span
+                            >
+                            <span class="ed-card-meta">Technical Guide &bull; 5 min read</span>
+                        </a>
+                        <a href="/guides/tokyo-shuto-belgrade" class="ed-card">
+                            <span class="ed-card-tag">NIGHT CRUISING</span>
+                            <span class="ed-card-title">Tokyo Shuto &amp; Belgrade Waterfront</span>
+                            <span class="ed-card-desc"
+                                >Pair WOW 3D Night lighting with neon underglow and live synthwave radio cruising.</span
+                            >
+                            <span class="ed-card-meta">Route Guide &bull; 6 min read</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-main-grid">
+                <div class="footer-brand-col">
+                    <div class="header-left-wrap">
+                        <div class="header-left">
+                            <a href="/" class="logo" aria-label="GEO Ride Home">GEO <span>RIDE</span></a>
+                            <a
+                                href="https://milanwebportal.com"
+                                target="_blank"
+                                rel="noopener"
+                                class="author-link"
+                                aria-label="Created by Milan Web Portal"
+                                >BY MILANWEBPORTAL.COM</a
+                            >
+                        </div>
+                        <span class="nav-live-pill" aria-label="Simulator release version v1.2.10">
+                            <span class="live-indicator-dot" aria-hidden="true"></span>
+                            <span class="version-text-aligned">v1.2.10</span>
+                        </span>
+                    </div>
+                    <p class="footer-brand-desc">
+                        Next-generation 3D real-world driving simulator built on Mapbox GL JS &amp; Three.js WebGL 2.0.
+                        Spawn on any street on Earth and drive directly in your browser.
+                    </p>
+                    <div class="footer-cta-row">
+                        <a href="/play" class="btn btn-primary btn-sm">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                width="14"
+                                height="14"
+                                aria-hidden="true"
+                            >
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Play Free
+                        </a>
+                        <a href="/#pricing" class="btn btn-pro-outline btn-sm">Unlock Pro</a>
+                    </div>
+                </div>
+
+                <nav class="footer-nav-col" aria-label="Simulator navigation">
+                    <h3 class="footer-col-title">Simulator</h3>
+                    <ul class="footer-link-list">
+                        <li><a href="/play" class="footer-nav-link">Launch 3D Simulator</a></li>
+                        <li><a href="/guides" class="footer-nav-link">All Driving Guides</a></li>
+                        <li><a href="/about" class="footer-nav-link">About GEO Ride</a></li>
+                        <li><a href="/contact" class="footer-nav-link">Support &amp; Contact</a></li>
+                        <li><a href="/#pricing" class="footer-nav-link">Free vs Pro Plans</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav-col" aria-label="Top driving guides">
+                    <h3 class="footer-col-title">Top Guides</h3>
+                    <ul class="footer-link-list">
+                        <li><a href="/guides/drift-physics" class="footer-nav-link">Drift Physics &amp; Combos</a></li>
+                        <li>
+                            <a href="/guides/vehicles-comparison" class="footer-nav-link">Vehicles &amp; God Mode</a>
+                        </li>
+                        <li>
+                            <a href="/guides/performance-settings" class="footer-nav-link" aria-current="page"
+                                >60 FPS &amp; Controls</a
+                            >
+                        </li>
+                        <li>
+                            <a href="/guides/multiplayer-guide" class="footer-nav-link">Multiplayer &amp; Pilot Hub</a>
+                        </li>
+                        <li>
+                            <a href="/guides/monaco-grand-prix" class="footer-nav-link">Monaco GP Street Circuit</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav-col" aria-label="Legal and technical documentation">
+                    <h3 class="footer-col-title">Legal &amp; Docs</h3>
+                    <ul class="footer-link-list">
+                        <li><a href="/privacy" class="footer-nav-link">Privacy Policy</a></li>
+                        <li><a href="/terms" class="footer-nav-link">Terms of Service</a></li>
+                        <li><a href="/refund" class="footer-nav-link">Cancellation Policy</a></li>
+                        <li><a href="/sitemap.xml" class="footer-nav-link">XML Sitemap</a></li>
+                        <li><a href="/llms.txt" class="footer-nav-link">AI Context (llms.txt)</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p class="footer-copyright">
+                    &copy; <span data-current-year>2026</span> GEO Ride.
+                    <a
+                        href="https://milanwebportal.com/izrada-web-sajtova"
+                        target="_blank"
+                        rel="noopener"
+                        class="footer-inline-link"
+                        >Web Development</a
+                    >
+                    &amp;
+                    <a
+                        href="https://milanwebportal.com/seo-optimizacija"
+                        target="_blank"
+                        rel="noopener"
+                        class="footer-inline-link"
+                        >SEO</a
+                    >
+                    by
+                    <a href="https://milanwebportal.com" target="_blank" rel="noopener" class="footer-inline-link"
+                        >Milan Web Portal</a
+                    >.
+                </p>
+                <div class="footer-tech-badges" aria-label="Engine Architecture">
+                    <span class="footer-tech-pill">Mapbox GL v3.3</span>
+                    <span class="footer-tech-pill">Three.js r147</span>
+                    <span class="footer-tech-pill">60 Hz WebGL 2.0</span>
+                </div>
+            </div>
+        </footer>
+
+        <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+            <svg class="btt-progress-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <circle class="btt-track-circle" cx="24" cy="24" r="20"></circle>
+                <circle class="btt-progress-circle" cx="24" cy="24" r="20"></circle>
+            </svg>
+            <svg
+                class="btt-arrow-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+                aria-hidden="true"
+            >
+                <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+        </button>
+
+        <script src="/js/back-to-top.js" defer></script>
+    </body>
+</html>
