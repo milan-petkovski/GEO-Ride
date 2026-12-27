@@ -243,3 +243,12 @@ test('cloud payload export and smart merge preserves highest stats across device
     assert.equal(merged.prefs.playerName, 'Milan_RS');
     assert.equal(getModel().playerId, '11111111-2222-4333-8444-555555555555');
 });
+
+test('isoWeekKey handles the 2026-W53 to 2027-W01 year rollover accurately', () => {
+    assert.equal(isoWeekKey(Date.UTC(2026, 11, 27, 12, 0)), '2026-W52');
+    assert.equal(isoWeekKey(Date.UTC(2026, 11, 28, 12, 0)), '2026-W53');
+    assert.equal(isoWeekKey(Date.UTC(2026, 11, 31, 12, 0)), '2026-W53');
+    assert.equal(isoWeekKey(Date.UTC(2027, 0, 1, 12, 0)), '2026-W53');
+    assert.equal(isoWeekKey(Date.UTC(2027, 0, 3, 12, 0)), '2026-W53');
+    assert.equal(isoWeekKey(Date.UTC(2027, 0, 4, 12, 0)), '2027-W01');
+});
