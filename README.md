@@ -248,8 +248,8 @@ flowchart TD
 
 ## Contributing & Changelog
 
-- Detailed contribution guidelines, code standards, and PR workflows are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
-- Release history and version notes are tracked in [CHANGELOG.md](CHANGELOG.md).
+- Detailed contribution guidelines, code standards, and PR workflows are documented in [CONTRIBUTING.md](https://github.com/milan-petkovski/GEO-Ride/blob/main/CONTRIBUTING.md).
+- Release history and version notes are tracked in [CHANGELOG.md](https://github.com/milan-petkovski/GEO-Ride/blob/main/CHANGELOG.md).
 
 ---
 
