@@ -63,7 +63,7 @@ window.updateGeoRideConsent = function (granted) {
 
 function syncCurrentYear() {
     if (typeof document === 'undefined') return;
-    const year = String(Math.max(2026, new Date().getFullYear()));
+    const year = String(Math.max(2027, new Date().getFullYear()));
     document.querySelectorAll('[data-current-year]').forEach((el) => {
         el.textContent = year;
     });

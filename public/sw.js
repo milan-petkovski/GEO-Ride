@@ -1,4 +1,4 @@
-const CACHE_NAME = 'georide-v10';
+const CACHE_NAME = 'georide-v11';
 const ASSETS = ['/', '/index.html', '/play.html', '/favicon.png', '/manifest.webmanifest', '/manifest.json'];
 const BYPASS_PATHS = [
     '/api/',
